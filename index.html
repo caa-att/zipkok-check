@@ -377,6 +377,8 @@
   .hbtn.call{background:var(--ds-primary-strong);color:#fff}
   .hbtn.call:active{background:var(--ds-primary-heavy)}
   .hbtn svg{flex:none;width:16px;height:16px}
+  .h-site{display:inline-flex;align-items:center;gap:2px;min-height:44px;margin:-6px 0 -12px;font-size:14px;font-weight:600;color:var(--brand);text-decoration:none}
+  .h-site svg{width:14px;height:14px}
   .urgent{margin-top:20px;background:var(--bad-bg);border-radius:var(--ds-radius-card);padding:16px;font-size:16px;line-height:24px;color:var(--ds-text-strong)}
   .urgent b{display:block;color:var(--bad);font-size:16px;font-weight:600;line-height:24px;margin-bottom:4px}
   /* 자리가 넉넉하면 두 버튼을 나란히, 모자라면(좁은 휴대폰·큰 글씨) 위아래로 쌓아서 칸 밖으로 나가지 않게 */
@@ -1477,6 +1479,13 @@
   .dq-dot.bad{background:#EE4B3B}.dq-dot.unsure{background:#FFA21A}
   .dq-b1,.dq-b2{display:block;width:100%;height:48px;border:0;border-radius:14px;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:transform .1s}
   .dq-b1{margin-top:14px;background:#fff;color:#133A7F}
+  /* 2026-11-29 A안 「다음 할 일 하나」: 집 화면에서 지금 할 일 하나만 큰 버튼으로, 나머지는 접어 둬요 */
+  .na-card{padding:15px 18px 18px;border-radius:16px;background:#fff}
+  .na-h{display:flex;align-items:center;gap:12px}
+  .na-h b{font-size:18px;font-weight:800;line-height:26px;color:#141A24}
+  .na-card p{margin:8px 0 0;font-size:15px;line-height:22px;color:#354153}
+  .na-alt{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:4px;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--brand);cursor:pointer}
+  .na-more summary small{display:block;margin-top:2px;font-size:14px;color:#697383}
   .dq-b2{margin-top:8px;background:rgba(255,255,255,.14);color:#fff}
   .dq-b1:active,.dq-b2:active{transform:scale(.92)}
   .dq-v{padding:12px 16px 12px 18px}
@@ -2472,7 +2481,7 @@ function renderList(){
   if(!blankHouse(house)) cmpHouse(house, 'cmp-p1');
   const recOn = (typeof R !== 'undefined' && R && T.phase === 'rec') || (typeof liveOn !== 'undefined' && liveOn);
   $('p1-tools').innerHTML = recOn ? '<button type="button" class="rec-big on" data-quick="talk"><span>' + ICON_MIC + '</span>녹음 중 · 화면으로 가기</button>'
-    : '<button type="button" class="btn sub2 rec-opt" data-quick="talk">' + ICON_MIC + '녹음으로 빠르게 채우기<small>선택</small></button>';
+    : ''; // 2026-11-29 A안: 녹음 입구는 집 화면(지금 할 일 · 다른 방법) 한 곳에만
   $('p1-foot').innerHTML = '' + // 2026-11-28: 가이드 입구는 알아보기 탭으로
     (blankHouse(house) ? '' : '<p class="hc-foot"><button type="button" class="hc-link" data-rename>이름 바꾸기</button><span aria-hidden="true">·</span><button type="button" class="hc-link" data-del-house>이 집 지우기</button></p>');
   // 안전 리포트 머리: 결론부터 (위험·확인 필요 개수에는 AI가 채운 답도 넣어요)
@@ -2932,9 +2941,9 @@ const PHONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const callBtn = (tel, label) => '<a class="hbtn call" href="tel:' + tel.replace(/-/g, '') + '">' + PHONE + label + '</a>';
 const helpRows = keys => keys.map(k=>{
   const h = HELP[k];
-  return '<div class="hrow"><div class="ht"><b>' + h.name + '</b><span>' + h.desc + '</span></div><div class="hb">' +
-    (h.tel ? callBtn(h.tel, h.tel) : '') +
-    (h.web ? '<a class="hbtn" href="' + h.web + '" target="_blank" rel="noopener">사이트</a>' : '') + '</div></div>';
+  // 2026-11-29 A안: 같은 무게의 파란 버튼이 줄마다 2개라 헷갈려서, 버튼은 하나(전화 우선)만 두고 사이트는 이름 아래 글 링크로
+  return '<div class="hrow"><div class="ht"><b>' + h.name + '</b><span>' + h.desc + '</span>' + (h.tel && h.web ? '<a class="h-site" href="' + h.web + '" target="_blank" rel="noopener">사이트 열기' + ARROW + '</a>' : '') + '</div><div class="hb">' +
+    (h.tel ? '<a class="hbtn" href="tel:' + h.tel.replace(/-/g, '') + '">' + PHONE + h.tel + '</a>' : '<a class="hbtn" href="' + h.web + '" target="_blank" rel="noopener">사이트</a>') + '</div></div>';
 }).join('');
 // 더보기 순서 (2026-11-21 팀원 피드백으로 바꿈, 전에는 위급 칸이 맨 위): 계약 준비 가이드 → 서류 떼기 → 무료 상담 → 위급 칸
 function renderServices(){
@@ -4076,7 +4085,7 @@ const BLDG = {multi:'다가구', single:'다세대·오피스텔·아파트'};
 function houseSub(){
   const p = [];
   if(ctx.deposit != null) p.push(ctx.rent ? '월세 ' + shortMan(ctx.deposit) + '/' + shortMan(ctx.rent) : '보증금 ' + shortMan(ctx.deposit));
-  if(BLDG[ctx.bldg]) p.push(BLDG[ctx.bldg]);
+  if(ctx.bldg === 'multi') p.push(BLDG.multi); // 2026-11-29: 「다세대·오피스텔·아파트」 묶음 이름은 헷갈려서 빼요
   return p.join(' · ');
 }
 // 동네 좌표(data/dong-xy.json, OpenStreetMap ODbL): 후보 집 저장 창의 동 목록에 써요
@@ -4427,7 +4436,7 @@ function renderDeals(){
     $('deals').innerHTML = '<div class="intro"><p class="intro-t">계약 전 꼭 물어볼 <em>15가지</em>,<br>안전한지 바로 알려 드려요</p>' +
       '<ol class="intro-steps">' +
       '<li><span class="n">1</span><div><b>후보 집 저장</b><span>이름과 가격만 적어요</span></div></li>' +
-      '<li><span class="n">2</span><div><b>들은 답 고르기</b><span>녹음하면 자동으로 채워져요</span></div></li>' +
+      '<li><span class="n">2</span><div><b>서류·들은 답으로 확인</b><span>지금 할 일을 하나씩 알려 드려요</span></div></li>' +
       '<li><span class="n">3</span><div><b>계약 후에도 챙기기</b><span>전입신고부터 나갈 때 보증금까지</span></div></li>' +
       '</ol>' +
       '<button type="button" class="btn" data-add-house>후보 집 추가하고 시작하기</button>' +
@@ -4443,7 +4452,9 @@ function renderDeals(){
     const s = stageOf(x), sub = [s.sub, x.dong, x.site].filter(Boolean).join(' · ');
     const signed = my && x.id === my.id;
     const nt = signed ? careTasks(x).filter(t=>!t.done && !t.info).sort((p,q)=>D0(p.due) - D0(q.due))[0] : null;
-    const line = signed ? (nt ? '다음 · ' + nt.title + ' · ' + ddTxt(nt.due) : '계약 후 할 일을 모두 했어요') : (s.any ? sumLine(s.c) + '<span class="sl-n"> · 15개 중 ' + s.n + '개 확인</span>' : '아직 확인한 질문이 없어요');
+    // 2026-11-29: 서류·녹음에서 나온 위험도 함께 세요(안전 리포트와 같은 개수)
+    const it = !signed && (hasDocs(x) || x.heard) ? repItems(x) : null, c2 = it ? {bad:it.filter(r=>r.lv === 'bad').length, unsure:it.filter(r=>r.lv === 'unsure').length, ok:s.c.ok} : s.c;
+    const line = signed ? (nt ? '다음 · ' + nt.title + ' · ' + ddTxt(nt.due) : '계약 후 할 일을 모두 했어요') : (s.any || it ? sumLine(c2) + '<span class="sl-n">' + (sumLine(c2) ? ' · ' : '') + '15개 중 ' + s.n + '개 확인</span>' : '아직 확인한 질문이 없어요');
     return '<div class="deal hcard2" role="button" tabindex="0" data-open-deal="' + x.id + '"><div class="dh"><p class="dn">' + esc(x.name) + '</p>' + stTag(x) + '</div>' + (sub ? '<p class="ds">' + esc(sub) + '</p>' : '') +
       '<div id="cmp-d' + x.id + '"></div><p class="sum-line">' + line + '</p></div>';
   }).join('');
@@ -4454,6 +4465,31 @@ function renderDeals(){
 
 function renderStart(){ renderDeals(); renderDealCard(); }
 // 집 진행 화면 (2026-11-21 정리: 큰 버튼은 지금 단계 하나, 단계 줄을 누르면 그 단계로, 가이드 입구는 하나)
+// 2026-11-29 A안(사용자 요청 "처음 쓰는 사람이 뭘 해야 할지 모른다"): 집마다 지금 할 일 하나. 실제 계약 순서(서류 → 묻기 → 계약서 → 특약 → 최종 정리)를 따라요. 번호 단계는 쓰지 않아요
+function nextAct(h){
+  return withHouse(h, ()=>{
+    const D = h.docs || {}, has = k => D[k] && D[k].d;
+    const pend = Q.filter(q=>isDone(q.id) && !seen(q.id)).length;
+    const bad = hasDocs(h) || h.heard || Q.some(q=>isDone(q.id)) ? repItems(h).filter(x=>x.lv === 'bad').length : 0;
+    const lD = DOCS.filter(id=>!seen(id)).length, lA = ASK.filter(id=>!seen(id)).length;
+    const copy = {t:'아직 없어요 · 중개사에게 요청 문장 복사', a:'data-dq="copy"'}, talk = {t:'중개사와 대화 녹음으로 채우기', a:'data-quick="talk"'};
+    if(DQ_KINDS.some(([k])=>dqBusy[h.id + '|' + k])) return {t:'서류를 읽고 있어요', w:'1분쯤 걸려요. 다른 화면에 다녀와도 돼요.', ic:'doc'};
+    if(!DOC_OFF && !has('reg')) return {t:'등기부등본 받기', w:'집주인이 진짜 주인인지, 집에 걸린 빚(근저당)이 얼마인지 나와요.', when:'가계약금 보내기 전에', b:{t:'등기부등본 올리기', a:'data-dq-up="reg"'}, alt:copy, ic:'doc'};
+    if(pend) return {t:'AI가 채운 답 확인하기', w:'서류에서 찾은 답 ' + pend + '개가 맞는지 한 번씩 봐 주세요.', b:{t:'확인하러 가기', a:'data-quick="list"'}, ic:'check'};
+    if(bad) return {t:'위험 ' + bad + '개 먼저 해결하기', w:'해결하기 전에는 돈을 보내지 마세요. 누르면 이유와 물어볼 말이 나와요.', when:'계약금 보내기 전에', b:{t:'위험한 것 보기', a:'data-rep'}, ic:'shield'};
+    if(!DOC_OFF && !has('bldg')) return {t:'건축물대장 받기', w:'주택이 맞는지, 불법 건축물은 아닌지 나와요.', when:'가계약금 보내기 전에', b:{t:'건축물대장 올리기', a:'data-dq-up="bldg"'}, alt:copy, ic:'doc'};
+    if(lD) return DOC_OFF || !hasDocs(h) ? {t:'집·집주인 확인하기', w:'등기부등본을 보거나 중개사에게 물어서 질문 ' + lD + '개에 답하면 위험한지 알려 드려요.', when:'가계약금 보내기 전에', b:{t:'다음 질문 답하기', a:'data-quick="next-docs"'}, alt:talk, ic:'user'} : {t:'서류로 못 본 것 물어보기', w:'남은 질문 ' + lD + '개는 중개사에게 묻고 들은 답을 골라요.', when:'가계약금 보내기 전에', b:{t:'다음 질문 답하기', a:'data-quick="next-docs"'}, alt:talk, ic:'user'};
+    if(!DOC_OFF && !has('contract')) return {t:'계약서 초안 받기', w:'금액·계좌·특약이 들은 말과 같은지 비교해요.', when:'계약서 쓰기 전에', b:{t:'계약서 초안 올리기', a:'data-dq-up="contract"'}, alt:copy, ic:'doc'};
+    if(lA) return {t:'계약 조건 확인하기', w:'남은 질문 ' + lA + '개 · 보증금 돌려받는 날, 돈 보낼 계좌 같은 것', when:'계약서 쓰기 전에', b:{t:'다음 질문 답하기', a:'data-quick="next-ask"'}, alt:talk, ic:'user'};
+    const miss = (dqClauseCheck(h) || []).filter(x=>!x.ok).length;
+    if(miss) return {t:'계약서에 빠진 특약 ' + miss + '개', w:'서명하기 전에 중개사에게 넣어 달라고 해요.', when:'계약서 쓰는 날', b:{t:'특약 확인하기', a:'data-go-clause'}, ic:'pen'};
+    return {t:'계약 전 마지막 점검', w:'해결할 것과 특약을 한 장으로 보고 공유해요.', when:'계약서 쓰는 날', b:{t:'최종 정리 보기', a:'data-go-final'}, alt:{t:'이 집으로 계약했어요', a:'data-sign'}, ic:'send'};
+  });
+}
+function naCard(x){
+  return '<div class="cr-sec">지금 할 일' + (x.when ? '<small>' + x.when + '</small>' : '') + '</div><div class="na-card"><div class="na-h">' + crIc(x.ic) + '<b>' + x.t + '</b></div><p>' + x.w + '</p>' +
+    (x.b ? '<button type="button" class="cr-b1" ' + x.b.a + '>' + x.b.t + '</button>' : '') + (x.alt ? '<button type="button" class="na-alt" ' + x.alt.a + '>' + x.alt.t + '</button>' : '') + '</div>';
+}
 function renderDealCard(){
   const saved = hasSaved();
   const card = $('hcard');
@@ -4482,22 +4518,36 @@ function renderDealCard(){
     (signed ? '<p class="ab-c">' + (!a && !d ? '15개 모두 확인했어요. 이제 날짜에 맞춰 챙겨요' : docBad && !c.bad ? '서류에서 먼저 볼 것 ' + docBad + '개부터 확인하세요' : any ? headline(c, a + d, Q.length).replace('<br>', ' ') : hasDocs(house) ? '서류에서 답을 채우지 못했어요. 아래에서 직접 골라 주세요' : '서류부터 올리면 AI가 먼저 분석해요') + '</p>' : '') + '</div>';
   // 2026-11-28 AI 계약 분석 1단계(A안): 서류가 먼저. 남색 주인공 카드는 계약 전 집에만(계약한 집은 우리집 탭이 주인공)
   // 2026-11-29 구조 바꿈(A안, 사용자 승인): 결과는 「안전 리포트」 한 곳, 답을 채우는 방법은 「자료 넣기」 한 묶음, 계약서 일은 「계약서에 넣을 것」 한 묶음
-  if(!signed) h += repHero(house);
+  // 결과가 하나도 없으면 리포트 카드 대신 지금 할 일만 보여요
+  const nx = signed ? null : nextAct(house);
+  if(!signed && (hasDocs(house) || house.heard || any)) h += repHero(house, nx.b && nx.b.a === 'data-rep');
   if(recOn) h += '<button type="button" class="rec-big on" data-quick="talk"><span>' + ICON_MIC + '</span>녹음 중 · 화면으로 가기</button>';
   const dN = DQ_KINDS.filter(([k])=>house.docs && house.docs[k] && house.docs[k].d).length, busyN = DQ_KINDS.some(([k])=>dqBusy[house.id + '|' + k]);
   const pendN = Q.filter(q=>isDone(q.id) && !seen(q.id)).length;
-  h += '<div class="cr-sec">자료 넣기<small>어느 것으로 채워도 리포트에 모여요</small></div><div class="cr-card">' +
-    row('data-dq="open"', 'doc', '서류 올리기', busyN ? '읽는 중이에요' : '등기부·건축물대장·계약서', '<span class="cr-d">' + dN + '/3</span>') +
-    (recOn ? '' : row('data-quick="talk"', 'mic', '대화 녹음', '중개사가 한 말로 채우기' + (house.heard ? ' · 녹음 있음' : ''))) +
-    row('data-quick="list"', 'user', '질문에 직접 답하기', (Q.length - a - d) + '/15 확인' + (pendN ? ' · AI가 채운 답 ' + pendN + '개' : '')) + '</div>';
-  if(!dN && !signed) h += '<button type="button" class="cr-b2" data-dq="copy">중개사에게 서류 요청 문장 복사</button>';
-  h += '<div class="cr-sec">계약서에 넣을 것</div><div class="cr-card">' +
-    row('data-go-clause', 'pen', '특약 고르기·확인', (cl ? '넣을 문장 ' + cl + '개' : '넣을 문장 고르기') + ' · 들어갔는지 확인') +
-    row('data-go-final', 'send', '계약 전 최종 정리', '공유하기 · PDF로 저장') + '</div>';
   const my = myHouse(), other = my && my.id !== house.id;
-  h += '<div class="cr-sec">계약 후</div><div class="cr-card">' +
-    (signed ? row('data-care-list', 'cal', '우리집 탭에서 챙기기', (()=>{ const n = careTasks(house).filter(t=>!t.done && !t.info).sort((x,y)=>D0(x.due) - D0(y.due))[0]; return n ? '다음 ' + n.title + ' · ' + ddTxt(n.due) : '할 일을 모두 했어요'; })())
-      : row('data-sign', 'cal', '이 집으로 계약했어요', other ? '지금 내 집은 「' + esc(my.name) + '」이에요' : '날짜 3개를 넣으면 할 일이 생겨요')) + '</div>';
+  if(!signed){
+    // A안: 지금 할 일 하나 + 나머지는 「다른 방법·전체 메뉴」에 접어 둬요
+    if(!recOn) h += naCard(nx);
+    h += '<details class="dq-ex cr-card na-more" style="margin-top:28px"><summary><span><b style="font-weight:600;color:#141A24">다른 방법·전체 메뉴</b><small>서류 ' + dN + '/3 · 녹음 · 질문 ' + (Q.length - a - d) + '/15 · 특약 · 최종 정리</small></span>' + DOWN_I + '</summary>' +
+      row('data-dq="open"', 'doc', '서류 올리기', busyN ? '읽는 중이에요' : DOC_OFF ? '지금은 시험 중이에요' : '등기부·건축물대장·계약서', '<span class="cr-d">' + dN + '/3</span>') +
+      (recOn ? '' : row('data-quick="talk"', 'mic', '대화 녹음', '중개사가 한 말로 채우기' + (house.heard ? ' · 녹음 있음' : ''))) +
+      row('data-quick="list"', 'user', '질문에 직접 답하기', (Q.length - a - d) + '/15 확인' + (pendN ? ' · AI가 채운 답 ' + pendN + '개' : '')) +
+      row('data-go-clause', 'pen', '특약 고르기·확인', cl ? '넣을 문장 ' + cl + '개' : '계약서에 넣을 문장') +
+      row('data-go-final', 'send', '계약 전 최종 정리', '공유하기 · PDF로 저장') +
+      row('data-sign', 'cal', '이 집으로 계약했어요', other ? '지금 내 집은 「' + esc(my.name) + '」이에요' : '날짜 3개를 넣으면 할 일이 생겨요') + '</details>';
+  } else {
+    h += '<div class="cr-sec">자료 넣기<small>어느 것으로 채워도 리포트에 모여요</small></div><div class="cr-card">' +
+      row('data-dq="open"', 'doc', '서류 올리기', busyN ? '읽는 중이에요' : DOC_OFF ? '지금은 시험 중이에요' : '등기부·건축물대장·계약서', '<span class="cr-d">' + dN + '/3</span>') +
+      (recOn ? '' : row('data-quick="talk"', 'mic', '대화 녹음', '중개사가 한 말로 채우기' + (house.heard ? ' · 녹음 있음' : ''))) +
+      row('data-quick="list"', 'user', '질문에 직접 답하기', (Q.length - a - d) + '/15 확인' + (pendN ? ' · AI가 채운 답 ' + pendN + '개' : '')) + '</div>';
+    if(!dN && !signed) h += '<button type="button" class="cr-b2" data-dq="copy">중개사에게 서류 요청 문장 복사</button>';
+    h += '<div class="cr-sec">계약서에 넣을 것</div><div class="cr-card">' +
+      row('data-go-clause', 'pen', '특약 고르기·확인', (cl ? '넣을 문장 ' + cl + '개' : '넣을 문장 고르기') + ' · 들어갔는지 확인') +
+      row('data-go-final', 'send', '계약 전 최종 정리', '공유하기 · PDF로 저장') + '</div>';
+      h += '<div class="cr-sec">계약 후</div><div class="cr-card">' +
+      (signed ? row('data-care-list', 'cal', '우리집 탭에서 챙기기', (()=>{ const n = careTasks(house).filter(t=>!t.done && !t.info).sort((x,y)=>D0(x.due) - D0(y.due))[0]; return n ? '다음 ' + n.title + ' · ' + ddTxt(n.due) : '할 일을 모두 했어요'; })())
+        : row('data-sign', 'cal', '이 집으로 계약했어요', other ? '지금 내 집은 「' + esc(my.name) + '」이에요' : '날짜 3개를 넣으면 할 일이 생겨요')) + '</div>';
+  }
   h += '<p class="hc-foot"><button type="button" class="hc-link" data-rename>이름 바꾸기</button><span aria-hidden="true">·</span><button type="button" class="hc-link" data-del-house>이 집 지우기</button></p>';
   card.innerHTML = h;
   cmpHouse(house, 'cmp-pd');
@@ -4509,9 +4559,11 @@ function renderDealCard(){
    뽑은 값은 그 집 house.docs에만 저장하고, 비교와 15개 질문 답 채우기는 아래 코드가 해요(AI가 판단하지 않아요).
    채운 답은 녹음과 같은 「AI가 채움 · 확인 전」이라 사용자가 열어 「판단 결과 보기」를 눌러야 확인돼요.
    신탁·압류 같은 표시와 호수 차이는 15개 질문에 없는 새 기준이라, 승인 전까지 판단 색 없이 사실만 보여 줘요. */
+// 실제 사이트(Production)에서는 Gemini 유료 전환 전까지 서류 분석이 꺼져 있어요(api/doc.mjs, DOC_PAID). 그동안 「지금 할 일」은 질문부터 안내해요. 켜면 이 줄도 고쳐요
+const DOC_OFF = location.hostname === 'zipkok-check.vercel.app';
 const DQ_KINDS = [['reg', '등기부등본', '집주인·근저당'], ['bldg', '건축물대장', '건물 용도'], ['contract', '계약서(초안)', '금액·특약·계좌']];
 const DQ_NAME = {reg:'등기부등본', reg2:'잔금 전 등기부등본', bldg:'건축물대장', contract:'계약서'};
-const DQ_WHERE = {reg:'중개사에게 받거나 인터넷등기소에서 떼요', bldg:'중개사에게 받거나 정부24에서 무료로 떼요', contract:'중개사에게 계약서 초안을 받아요'};
+const DQ_WHERE = {reg:'집주인이 누구인지, 집에 걸린 빚(근저당)이 얼마인지 나와요. 가계약금 보내기 전에 중개사에게 받거나 인터넷등기소에서 떼요.', bldg:'주택이 맞는지, 불법 건축물은 아닌지 나와요. 중개사에게 받거나 정부24에서 무료로 떼요.', contract:'금액·계좌·특약이 들은 말과 같은지 비교해요. 계약서 쓰기 전에 중개사에게 초안을 받아요.'};
 const DCKEY = 'jipkok-consent-doc';
 const dqBusy = {}; // '집번호|종류' → 읽는 중
 const hasDocs = h => !!(h && h.docs && Object.values(h.docs).some(x=>x && x.d));
@@ -4726,12 +4778,12 @@ function repItems(h){
 const repSrc = h => { const dN = DQ_KINDS.filter(([k])=>h.docs && h.docs[k] && h.docs[k].d).length; let qN = 0; intoHouse(h.id, ()=>{ qN = Q.filter(q=>seen(q.id)).length; }); return {dN, qN, tN:h.heard ? 1 : 0}; };
 const repDot = x => '<i class="dq-dot' + (x.lv === 'bad' || x.lv === 'unsure' ? ' ' + x.lv + '"' : '" style="background:#B0B8C4"') + '></i>';
 const repHead = t => { const m = String(t).match(/^(.*?) · (?![^()]*\))(.*)$/); return m ? m[1] : t; };
-function repHero(h){
+function repHero(h, noBtn){ // noBtn: 「지금 할 일」 버튼이 이미 리포트로 갈 때는 같은 입구를 또 두지 않아요
   const it = repItems(h), S = repSrc(h), any = it.length || S.dN || S.qN || S.tN, n = it.filter(x=>x.lv === 'bad' || x.lv === 'unsure').length;
   if(!any) return '<div class="dq-hero"><span class="ch-k">안전 리포트</span><span class="ch-big">서류부터 올리면 먼저 분석해요</span><ul><li><span>결과는 여기에 모여요</span></li></ul></div>';
   return '<div class="dq-hero"><span class="ch-k">안전 리포트 · 서류 ' + S.dN + '/3 · 녹음 ' + S.tN + ' · 질문 ' + S.qN + '/15</span><span class="ch-big">' + (n ? '해결할 것 ' + n + '개' : '지금까지 큰 문제는 없어요') + '</span>' +
     (it.length ? '<ul>' + it.slice(0, 3).map(x=>'<li>' + repDot(x) + '<span>' + esc(repHead(x.t)) + '</span></li>').join('') + '</ul>' : '') +
-    '<button type="button" class="dq-b1" data-rep>리포트 전체 보기</button></div>';
+    (noBtn ? '' : '<button type="button" class="dq-b1" data-rep>리포트 전체 보기</button>') + '</div>';
 }
 // 리포트 화면(#pj): 머리 요약 → 해결할 것(눌러서 설명·물어볼 말) → 확인 전 답 → 말·서류·계약서 비교 → 확인한 것
 function renderReport(){
@@ -4994,7 +5046,7 @@ async function dqClick(e){
 }
 $('pq').addEventListener('click', dqClick);
 $('pj').addEventListener('click', e=>{ if(e.target.closest('[data-quick]')) return homeClick(e); dqClick(e); });
-$('pd').addEventListener('click', e=>{ if(e.target.closest('[data-dq]')) dqClick(e); if(e.target.closest('[data-rep]')) go('pj'); });
+$('pd').addEventListener('click', e=>{ if(e.target.closest('[data-dq],[data-dq-up]')) dqClick(e); if(e.target.closest('[data-rep]')) go('pj'); });
 
 function askAddHouse(name, from){
   name = prompt('후보 집 이름을 적어 주세요. 예) 홍은동 투룸', name || '');
@@ -5148,9 +5200,9 @@ function nowTasks(){
   if(my) careTasks(my).filter(x=>!x.done && !x.info && dday(x.due) <= 60).sort((a,b)=>D0(a.due) - D0(b.due)).slice(0, 2)
     .forEach(x=>out.push({h:my.id, k:'task', id:x.id, ic:x.ic, title:x.title, sub:my.name + ' · ' + (x.id === 'move' ? kdate(addDays(x.due, 14)) + '까지' : x.id === 'rep' ? kdate(x.due) + '까지' : kdate(x.due)), tag:crTag(x), w:dday(x.due)}));
   houses.list.filter(h=>!blankHouse(h) && !(my && h.id === my.id)).forEach(h=>{
-    const bad = withHouse(h, ()=>Q.filter(q=>isDone(q.id) && !na(q.id) && judge(q.id).level === 'bad'));
-    if(bad.length) out.push({h:h.id, k:'q', id:bad[0].id, ic:bad[0].n <= 9 ? 'doc' : 'user', title:bad[0].tag, sub:h.name + ' · ' + bad[0].n + '번 위험', tag:'<span class="cr-d late">위험</span>', w:-1});
-    else { const nx = nextStep(h); if(nx[2]){ const q = BY_ID[nx[2]]; out.push({h:h.id, k:'q', id:q.id, ic:q.n <= 9 ? 'doc' : 'user', title:q.tag, sub:h.name + ' · ' + nx[0], tag:CHEV_R, w:900}); } }
+    // 2026-11-29 A안: 집 화면의 「지금 할 일」과 같은 것을 보여 줘요(누르면 그 집 화면)
+    const x = nextAct(h), bad = /^위험/.test(x.t);
+    out.push({h:h.id, k:'house', id:'', ic:x.ic, title:x.t, sub:h.name + (x.when ? ' · ' + x.when : ''), tag:bad ? '<span class="cr-d late">위험</span>' : CHEV_R, w:bad ? -1 : 900});
   });
   return out.sort((a,b)=>a.w - b.w).slice(0, 3);
 }
@@ -5520,6 +5572,7 @@ document.addEventListener('click', async e=>{
   const nw = e.target.closest('[data-now]');
   if(nw){ useHouse(+nw.dataset.now); listFilter = null; renderList();
     if(nw.dataset.nowK === 'task') return openSheet(nw.dataset.nowId);
+    if(nw.dataset.nowK === 'house') return go('pd');
     state.sel = nw.dataset.nowId; renderAnswer(); return go('p2'); }
   if(e.target.closest('[data-go-clause]')){ if(curView === 'pc'){ const h = myHouse(); if(h) useHouse(h.id); } return go('pt'); }
   const cv = e.target.closest('[data-care-view]'); if(cv){ const h = myHouse(); if(h) useHouse(h.id); return go(cv.dataset.careView); }
