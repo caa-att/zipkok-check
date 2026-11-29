@@ -6,9 +6,6 @@
     "api/talk.mjs": {
       "maxDuration": 60
     },
-    "api/recommend.mjs": {
-      "maxDuration": 60
-    },
     "api/doc.mjs": {
       "maxDuration": 60
     }
@@ -21,10 +18,6 @@
     {
       "source": "/ig-story",
       "destination": "/index.html"
-    },
-    {
-      "source": "/interest/exit-pack",
-      "destination": "/interest.html"
     }
   ],
   "headers": [

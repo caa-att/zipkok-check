@@ -458,7 +458,7 @@
   /* ---------- 아래 탭 4개 (2026-11-20) ---------- */
   .tabbar{grid-template-columns:repeat(4,1fr)}
   .tabbar button{font-size:12px}
-  #pf .scroll,#pv .scroll{padding-bottom:110px}
+  #pv .scroll{padding-bottom:110px}
   #pa .scroll{padding-bottom:48px}
 
   /* ---------- 1단계 집 찾기 ---------- */
@@ -467,7 +467,7 @@
   .f-money > div{flex:1 1 9em;min-width:0}
   .f-money .money{min-height:52px}
   .f-money .money input{height:50px;font-size:17px}
-  #pf .chips,#pa .chips{margin-top:2px}
+  #pa .chips{margin-top:2px}
   .chips.multi .chip.on{padding-left:12px}
   .pick{padding:18px}
   .pick + .pick{border-top:1px solid var(--ds-divider)}
@@ -1638,13 +1638,11 @@
               <div class="cta tabbed tab-only"><nav class="tabbar" aria-label="메뉴"></nav></div>
       </section>
 
-      <!-- ② 동네 시세 (2026-11-21: 첫 화면에서 두 번째 탭으로) -->
+      <!-- 알아보기 탭: 계약 준비 순서 · 미리 알아 두기 (2026-11-29 동네 추천·동네 시세는 뺌) -->
       <section class="view tabv" id="pb" aria-label="알아보기">
         <div class="nav"><span></span><span class="title"></span><span></span></div>
         <div class="scroll">
           <div id="pb-head"></div>
-          <div id="pb-list"></div>
-          <p class="note">국토교통부 실거래가 중간값 · 아파트 제외 · 지도 © OpenStreetMap</p>
         </div>
         <div class="cta tabbed tab-only"><nav class="tabbar" aria-label="메뉴"></nav></div>
       </section>
@@ -1672,35 +1670,6 @@
       <section class="view" id="pg" aria-label="계약 준비 가이드">
         <div class="nav"><button type="button" class="back" data-back aria-label="뒤로"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로</button><span class="title">계약 준비 가이드</span><span></span></div>
         <div class="scroll" id="pg-body"></div>
-      </section>
-
-      <!-- 1단계 집 찾기: 조건을 고르면 실거래로 어울리는 동네와 적정 가격을 AI가 추천해요 -->
-      <section class="view" id="pf" aria-label="동네 추천">
-        <div class="nav"><button type="button" class="back" data-back aria-label="뒤로"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로</button><span class="title">동네 추천</span><span></span></div>
-        <div class="scroll">
-          <div class="large"><h1>내 예산에 맞는 동네 추천</h1><p>실제 거래로 동네 3곳과 적정 가격을 골라 드려요.</p></div>
-          <div class="grp">
-            <div class="card pad">
-              <label class="lk-l first" for="f-near">1. 어디 근처에서 찾나요?</label>
-              <select class="lk-in" id="f-near"></select>
-              <p class="lk-l">2. 월세·전세와 예산</p>
-              <div class="chips" id="f-deal"></div>
-              <div class="f-money">
-                <div><label class="lk-l" for="f-dep">보증금 최대</label><div class="money"><input id="f-dep" type="text" inputmode="numeric" autocomplete="off" placeholder="숫자만"><span>만 원</span></div><p class="money-read" id="f-dep-r"></p></div>
-                <div id="f-rent-box"><label class="lk-l" for="f-rent">월세 최대</label><div class="money"><input id="f-rent" type="text" inputmode="numeric" autocomplete="off" placeholder="숫자만"><span>만 원</span></div><p class="money-read" id="f-rent-r"></p></div>
-              </div>
-              <p class="lk-l">3. 건물 종류</p>
-              <div class="chips" id="f-type"></div>
-              <p class="lk-l">4. 원하는 점 <span class="opt-tag">여러 개 골라도 돼요</span></p>
-              <div class="chips" id="f-wants"></div>
-              <label class="lk-l" for="f-note">더 하고 싶은 말 <span class="opt-tag">선택</span></label>
-              <div class="answer"><textarea id="f-note" maxlength="100" rows="2" placeholder="예: 학교까지 걸어 다니고 싶어요"></textarea><span class="cnt" id="f-note-c">0 / 100</span></div>
-              <p class="lk-send">추천은 AI가 해요. 이름·연락처는 보내지 않아요.</p>
-              <button type="button" class="ai-btn fill" id="f-go">추천받기</button>
-            </div>
-          </div>
-          <div id="f-out"></div>
-        </div>
       </section>
 
       <!-- 2단계 집 보러 가기: 처음 계약하는 사람이 현장에서 물어볼 질문(사기 예방 포함)과 대화 녹음 -->
@@ -1782,14 +1751,6 @@
         <div class="nav"><button type="button" class="back" data-back aria-label="뒤로"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로</button><span class="title">고장·수리 기록</span><span></span></div>
         <div class="scroll" id="pm-body"></div>
         <input type="file" id="pmFile" accept="image/*" capture="environment" hidden>
-      </section>
-      <section class="view" id="pn" aria-label="월세·관리비">
-        <div class="nav"><button type="button" class="back" data-back aria-label="뒤로"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로</button><span class="title">월세·관리비</span><span></span></div>
-        <div class="scroll" id="pn-body"></div>
-      </section>
-      <section class="view" id="pw" aria-label="집 보여 주기 일정">
-        <div class="nav"><button type="button" class="back" data-back aria-label="뒤로"><svg width="12" height="20" viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>뒤로</button><span class="title">집 보여 주기 일정</span><span></span></div>
-        <div class="scroll" id="pw-body"></div>
       </section>
       <dialog class="cr-view" id="crView"><img alt="" id="crViewImg"><button type="button" class="cr-vclose" id="crViewClose">닫기</button></dialog>
       <input type="file" id="bkFile" accept="application/json,.json" hidden>
@@ -3049,7 +3010,6 @@ async function drawRent(){
       '<div class="r-link"><a class="hbtn" href="' + RENT_SITE + '" target="_blank" rel="noopener">국토교통부 실거래가 공개시스템</a></div></div>';
     return;
   }
-  try { await loadXY(); } catch(e) {} // 매물 앱 버튼의 지도 위치
   if(turn !== rTurn) return;
   // 동 목록: 이 구 거래에 나온 동 (가나다순)
   const dongs = [...new Set(d.items.map(x=>x[1]))].sort((a,b)=>a.localeCompare(b, 'ko'));
@@ -3064,7 +3024,7 @@ async function drawRent(){
   let h = '<div class="grp"><div class="card-t">' + esc(place) + ' ' + (rf.type === 'all' ? '' : rType(rf.type) + ' ') + (jeonse ? '전세' : '월세') + '<small>최근 3달 중간값</small></div><div class="card r-sum">' +
     (jeonse ? cell('전세 보증금', md == null ? null : manHtml(md)) + cell('면적', ma == null ? null : '<b>' + Math.round(ma) + '</b>㎡') + cell('거래', '<b>' + list.length + '</b>건')
             : cell('보증금', md == null ? null : manHtml(md)) + cell('월세', mr == null ? null : manHtml(mr)) + cell('거래', '<b>' + list.length + '</b>건')) +
-    '</div>' + (rf.dong !== 'all' && list.length ? '<p class="b-apps-t">이 동네 매물 보기</p><div class="pick-btns">' + appLinks({code:rf.gu, dong:rf.dong, dep:md, rent:mr}, rf.deal) + '</div>' : '') + '</div>';
+    '</div></div>';
   h += '<div class="grp"><div class="card-t">최근 거래<small>' + list.length + '건</small></div><div class="card">';
   if(!list.length) h += '<div class="r-empty">이 조건의 거래가 없어요.<br>동이나 건물 종류를 바꿔 보세요.</div>';
   h += list.slice(0, rShown).map(x=>{
@@ -3090,8 +3050,8 @@ $('r-out').addEventListener('click', e=>{ if(e.target.id === 'r-more'){ rShown +
 $('r-pick').addEventListener('click', ()=>{ rFold = false; rentPick(); });
 // 시세 화면은 기타 서비스와 12번 답 화면 두 곳에서 열어요. 연 곳으로 돌아가요
 let rentFrom = 'ps';
-document.addEventListener('click', e=>{ if(e.target.closest('[data-rent]') && !e.target.closest('a')){ rentFrom = ['p2','pf','p0','pb','pd','p1'].includes(curView) ? curView : 'ps'; const d = e.target.closest('[data-rent]').dataset; rFold = !!d.dong; if(d.gu){ rf.gu = d.gu; rf.dong = d.dong || 'all'; rf.type = d.type || 'all'; rf.deal = d.deal || rf.deal; rSave(); } go('pr'); } });
-const RENT_BACK = {p1:['뒤로','뒤로'], p0:['내 계약','내 계약으로'], pb:['동네 시세','동네 시세로'], pd:['집 진행','집 진행으로'], p2:['답 고르기','답 고르기로'], ps:['더보기','더보기로'], pf:['동네 추천','동네 추천으로']};
+document.addEventListener('click', e=>{ if(e.target.closest('[data-rent]') && !e.target.closest('a')){ rentFrom = ['p2','p0','pd','p1'].includes(curView) ? curView : 'ps'; const d = e.target.closest('[data-rent]').dataset; rFold = !!d.dong; if(d.gu){ rf.gu = d.gu; rf.dong = d.dong || 'all'; rf.type = d.type || 'all'; rf.deal = d.deal || rf.deal; rSave(); } go('pr'); } });
+const RENT_BACK = {p1:['뒤로','뒤로'], p0:['내 계약','내 계약으로'], pd:['집 진행','집 진행으로'], p2:['답 고르기','답 고르기로'], ps:['더보기','더보기로']};
 function rentBack(){
   const b = RENT_BACK[rentFrom] || RENT_BACK.ps;
   $('r-back').querySelector('span').textContent = b[0];
@@ -3121,8 +3081,8 @@ document.addEventListener('click', e=>{
 });
 
 /* ---------- 화면 전환 (휴대폰 뒤로 가기와 연결) ---------- */
-const ORDER = ['p0','pc','pb','ps','pd','pj','pq','pg','pf','pv','pp','pm','pn','pw','pout','pex','p1','pz','pl','pt','pa','p2','pr','p3'];
-const DEPTH = {p0:0, pc:0, pb:0, ps:0, pd:1, pj:2, pq:2, pg:1, pf:1, pv:2, pp:1, pm:1, pn:1, pw:1, pout:1, pex:2, p1:1, pz:2, pl:2, pt:3, pa:2, pr:2, p2:2, p3:3};
+const ORDER = ['p0','pc','pb','ps','pd','pj','pq','pg','pv','pp','pm','pout','pex','p1','pz','pl','pt','pa','p2','pr','p3'];
+const DEPTH = {p0:0, pc:0, pb:0, ps:0, pd:1, pj:2, pq:2, pg:1, pv:2, pp:1, pm:1, pout:1, pex:2, p1:1, pz:2, pl:2, pt:3, pa:2, pr:2, p2:2, p3:3};
 let depth = 0, trail = [], wantTab = null; // trail[i] = 깊이 i+1에 쌓인 화면
 // 결과를 본 질문 이름. 뒤로 가기로 목록에 오면 "확인 완료!" 안내를 한 번 띄우고 지워요
 let doneTag = null, wantList = false;
@@ -3159,7 +3119,6 @@ function show(id){
 function paint(id){
   if(id === 'pb') renderBrowse();
   if(id === 'p0' || id === 'pd') renderStart();
-  if(id === 'pf') renderFind();
   if(id === 'pg') renderGuide();
   if(id === 'pz') renderFinal();
   if(id === 'pv') renderVisit();
@@ -3176,8 +3135,6 @@ function paint(id){
   if(id === 'pl') renderLease();
   if(id === 'pt') renderClause();
   if(id === 'pm') renderFix();
-  if(id === 'pn') renderPay();
-  if(id === 'pw') renderVisits();
 }
 function switchTab(id){
   depth = 0; trail = [];
@@ -3531,151 +3488,6 @@ $('pv-body').addEventListener('click', e=>{
   if(e.target.closest('[data-go-talk]')) return go('pa');
   const hs = e.target.closest('[data-hist]');
   if(hs){ openHist(hs.dataset.hist); go('pa'); }
-});
-
-/* ---------- 1단계 집 찾기: 실거래 요약 → AI가 동네 추천 ---------- */
-const NEAR = [
-  ['sinchon','신촌 (서강대·연세대·이화여대·홍익대)',['11410','11440']],
-  ['anam','안암·성북 (고려대·성신여대·국민대)',['11290','11230']],
-  ['hoegi','회기·청량리 (경희대·외대·시립대)',['11230','11290']],
-  ['wangsimni','왕십리·건대 (한양대·건국대·세종대)',['11200','11215']],
-  ['heukseok','흑석·상도 (중앙대·숭실대)',['11590','11620']],
-  ['gwanak','관악 (서울대)',['11620','11590']],
-  ['hyehwa','혜화·종로 (성균관대·동국대)',['11110','11140']],
-  ['yongsan','용산 (숙명여대)',['11170','11140']],
-  ['nowon','노원 (서울과기대·광운대)',['11350']]
-];
-const WANTS = [['cheap','보증금·월세 낮게'],['wide','넓은 방'],['new','새 건물'],['many','거래 많은 동네']];
-let fp = Object.assign({near:'sinchon', deal:'monthly', dep:'', rent:'', type:'all', wants:[], note:''}, lsGet(FKEY, {}).prefs || {});
-let findOut = lsGet(FKEY, {}).out || null;
-let findTurn = 0;
-const saveFind = () => lsSet(FKEY, {prefs:fp, out:findOut});
-const nearGus = k => k.startsWith('gu:') ? [k.slice(3)] : ((NEAR.find(n=>n[0] === k) || NEAR[0])[2]);
-const nearName = k => k.startsWith('gu:') ? (SEOUL_GU.find(g=>g[0] === k.slice(3)) || ['', ''])[1] : (NEAR.find(n=>n[0] === k) || NEAR[0])[1];
-
-function renderFind(){
-  $('f-near').innerHTML = '<optgroup label="학교 근처">' + NEAR.map(n=>'<option value="' + n[0] + '"' + (fp.near === n[0] ? ' selected' : '') + '>' + n[1] + '</option>').join('') + '</optgroup>' +
-    '<optgroup label="구에서 고르기">' + SEOUL_GU.map(g=>'<option value="gu:' + g[0] + '"' + (fp.near === 'gu:' + g[0] ? ' selected' : '') + '>' + g[1] + '</option>').join('') + '</optgroup>';
-  $('f-deal').innerHTML = chipRow(RENT_DEAL, fp.deal);
-  $('f-type').innerHTML = chipRow(RENT_TYPE, fp.type); // 2026-11-25: 다른 화면과 같은 이름(전체)
-  $('f-wants').innerHTML = chipRow(WANTS, fp.wants, true);
-  $('f-wants').classList.add('multi');
-  $('f-dep').value = fp.dep; $('f-rent').value = fp.rent; $('f-note').value = fp.note;
-  $('f-note-c').textContent = fp.note.length + ' / 100';
-  moneyRead();
-  $('f-rent-box').hidden = fp.deal === 'jeonse';
-  drawFindOut();
-}
-function moneyRead(){
-  $('f-dep-r').textContent = fp.dep ? won(+fp.dep) : '';
-  $('f-rent-r').textContent = fp.rent ? won(+fp.rent) : '';
-}
-$('pf').addEventListener('click', e=>{
-  const c = e.target.closest('.chip'); if(!c) return;
-  const g = c.parentNode.id;
-  if(g === 'f-deal'){ fp.deal = c.dataset.v; $('f-rent-box').hidden = fp.deal === 'jeonse'; }
-  if(g === 'f-type') fp.type = c.dataset.v;
-  if(g === 'f-wants'){ const v = c.dataset.v; fp.wants = fp.wants.includes(v) ? fp.wants.filter(x=>x !== v) : fp.wants.concat(v); }
-  saveFind();
-  if(g === 'f-wants') $('f-wants').innerHTML = chipRow(WANTS, fp.wants, true);
-  else c.parentNode.querySelectorAll('.chip').forEach(x=>{ x.classList.toggle('on', x === c); x.setAttribute('aria-pressed', x === c); });
-});
-$('f-near').addEventListener('change', e=>{ fp.near = e.target.value; saveFind(); });
-['f-dep','f-rent'].forEach(id=>$(id).addEventListener('input', e=>{
-  const v = e.target.value.replace(/[^0-9]/g, '').slice(0, 6);
-  if(v !== e.target.value) e.target.value = v;
-  fp[id === 'f-dep' ? 'dep' : 'rent'] = v; saveFind(); moneyRead();
-}));
-$('f-note').addEventListener('input', e=>{ fp.note = e.target.value; $('f-note-c').textContent = fp.note.length + ' / 100'; saveFind(); });
-
-// 고른 구들의 실거래 파일을 읽어 동네(동)별로 예산 안 거래를 세고 가운데 값을 계산해요
-async function findCands(p){
-  const gus = nearGus(p.near);
-  const files = await Promise.all(gus.map(g=>loadGu(g).catch(()=>null)));
-  const jeonse = p.deal === 'jeonse', depMax = p.dep ? +p.dep : Infinity, rentMax = !jeonse && p.rent ? +p.rent : Infinity;
-  const by = new Map();
-  files.forEach(d=>{
-    if(!d) return;
-    d.items.forEach(x=>{
-      if((x[6] === 0) !== jeonse) return;
-      if(p.type !== 'all' && x[0] !== p.type) return;
-      const key = d.code + '|' + x[1];
-      if(!by.has(key)) by.set(key, {key, gu:d.gu, code:d.code, dong:x[1], all:0, m:[]});
-      const r = by.get(key); r.all++;
-      if(x[5] <= depMax && x[6] <= rentMax) r.m.push(x);
-    });
-  });
-  const list = [...by.values()].filter(r=>r.m.length >= 3).map(r=>{
-    const types = {}; r.m.forEach(x=>types[x[0]] = (types[x[0]] || 0) + 1);
-    const top = Object.entries(types).sort((a,b)=>b[1] - a[1]).slice(0, 2).map(t=>rType(t[0]));
-    return {key:r.key, gu:r.gu, code:r.code, dong:r.dong, n:r.m.length, share:Math.round(r.m.length / r.all * 100),
-      dep:median(r.m.map(x=>x[5])), rent:jeonse ? 0 : median(r.m.map(x=>x[6])),
-      area:Math.round(median(r.m.map(x=>x[2])) * 10) / 10, built:median(r.m.map(x=>x[4]).filter(Boolean)) || null, types:top.join('·')};
-  });
-  if(!list.length) return {list, files:files.filter(Boolean)};
-  // 원하는 점에 따라 점수를 매겨 위에서 12곳만 AI에게 보내요
-  const rank = (arr, f, asc) => { const s = arr.slice().sort((a,b)=>asc ? f(a) - f(b) : f(b) - f(a)); return new Map(s.map((x,i)=>[x.key, 1 - i / Math.max(1, s.length - 1)])); };
-  const rN = rank(list, x=>x.n), rA = rank(list, x=>x.area), rB = rank(list, x=>x.built || 0), rC = rank(list, x=>jeonse ? x.dep : x.rent * 100 + x.dep / 24, true);
-  const w = p.wants;
-  list.forEach(x=>{ x.score = rN.get(x.key) * (w.includes('many') ? 2 : 1) + (w.includes('wide') ? rA.get(x.key) * 1.5 : 0) + (w.includes('new') ? rB.get(x.key) * 1.5 : 0) + (w.includes('cheap') ? rC.get(x.key) * 1.5 : 0) + x.share / 100; });
-  list.sort((a,b)=>b.score - a.score);
-  return {list:list.slice(0, 12), files:files.filter(Boolean)};
-}
-const priceTxt = (x, jeonse) => jeonse ? '전세 ' + manTxt(x.dep) : manTxt(x.dep) + ' / ' + manTxt(x.rent);
-
-$('f-go').addEventListener('click', async ()=>{
-  const turn = ++findTurn, p = JSON.parse(JSON.stringify(fp));
-  if(!p.dep && !(p.deal === 'monthly' && p.rent)){ toast('보증금이나 월세 최대 금액을 적어 주세요.'); return; }
-  $('f-go').disabled = true; $('f-go').textContent = '추천하는 중…';
-  $('f-out').innerHTML = '<div class="grp"><div class="card busy">실제 거래를 살펴보고 있어요</div></div>';
-  scrollIn($('f-out'));
-  let c;
-  try { c = await findCands(p); } catch(e) { c = {list:[], files:[]}; }
-  if(turn !== findTurn) return;
-  if(!c.files.length){ findOut = {err:'load'}; return findDone(); }
-  if(!c.list.length){ findOut = {err:'none', p}; return findDone(); }
-  let ai = null;
-  try {
-    const r = await fetch('/api/recommend', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({
-      prefs:{deal:p.deal, depMax:p.dep ? +p.dep : null, rentMax:p.rent ? +p.rent : null, typeName:p.type === 'all' ? '상관없음' : rType(p.type),
-        near:nearName(p.near), wants:p.wants.map(w=>(WANTS.find(x=>x[0] === w) || ['', ''])[1]), note:p.note.trim().slice(0, 100)},
-      cands:c.list.map(x=>({key:x.key, gu:x.gu, dong:x.dong, n:x.n, share:x.share, dep:x.dep, rent:x.rent, area:x.area, built:x.built, types:x.types}))
-    })});
-    if(r.ok) ai = await r.json();
-  } catch(e) {}
-  if(turn !== findTurn) return;
-  const byKey = Object.fromEntries(c.list.map(x=>[x.key, x]));
-  const picks = ai && Array.isArray(ai.picks) ? ai.picks.filter(x=>byKey[x.key]).map(x=>Object.assign({}, byKey[x.key], {why:x.why, tip:x.tip})) : [];
-  findOut = picks.length ? {p, picks, note:ai.note || '', ai:true, at:today()}
-    : {p, picks:c.list.slice(0, 3), ai:false, at:today()};
-  findDone();
-});
-function findDone(){
-  saveFind();
-  $('f-go').disabled = false; $('f-go').textContent = '다시 추천받기';
-  drawFindOut();
-}
-function drawFindOut(){
-  const o = findOut, box = $('f-out');
-  if(!o){ box.innerHTML = ''; return; }
-  if(o.err === 'load'){ box.innerHTML = '<div class="grp"><div class="card r-empty"><b>거래 자료를 불러오지 못했어요.</b><br>잠시 뒤 다시 눌러 주세요.</div></div>'; return; }
-  if(o.err === 'none'){ box.innerHTML = '<div class="grp"><div class="card r-empty"><b>이 조건으로 최근 3달 거래가 3건 넘는 동네가 없어요.</b><br>예산을 조금 올리거나 건물 종류를 "상관없음"으로 바꿔 보세요.</div></div>'; return; }
-  const jeonse = o.p.deal === 'jeonse';
-  let h = '<div class="grp"><div class="card-t">' + esc(nearName(o.p.near).replace(/\s*\(.*\)/, '')) + ' 추천 동네<small>' + (o.ai ? 'AI 추천' : '거래 많은 순') + '</small></div>' +
-    '<p class="f-count">최근 3달 실거래로 고른 <b>' + o.picks.length + '곳</b>이에요. 카드를 누르면 동네 시세, 앱 버튼을 누르면 <em>이 동네 · 내 예산</em>으로 맞춘 매물이 열려요.</p>' +
-    o.picks.map((x,i)=>'<div class="lcard tap" data-rent data-gu="' + x.code + '" data-dong="' + esc(x.dong) + '" data-type="' + o.p.type + '" data-deal="' + o.p.deal + '"><div class="lrow">' + mapThumb(i, String(i + 1)) +
-      '<div class="info"><span class="ptag b" style="margin-top:0">' + (o.ai ? 'AI 추천' : '거래 많은 동네') + '</span><div class="price">' + bigPrice(x, jeonse) + '</div>' +
-      '<div class="loc">' + esc(x.gu + ' ' + x.dong) + '</div><div class="lsub">' + Math.round(x.area / 3.3058) + '평(' + x.area + '㎡)' + (x.built ? ' · ' + x.built + '년' : '') + ' · 거래 ' + x.n + '건</div><div class="l-more">시세 자세히' + ARROW + '</div></div></div>' +
-      '<div class="lwhy"><b>' + (x.why ? '추천 이유' : '이 동네는') + '</b><p>' + esc(x.why || '예산 안에서 최근 3달 거래가 많은 동네예요. 많은 건물 종류: ' + x.types) + '</p>' + (x.tip ? '<p>' + esc(x.tip) + '</p>' : '') + '</div>' +
-      '<div class="pick-btns">' + appLinks(x, o.p.deal, o.p.dep, o.p.rent) + '</div></div>').join('') +
-    (o.note ? '<p class="r-src">' + esc(o.note) + '</p>' : '') +
-    (o.ai ? '' : '<p class="r-src">AI 추천을 받지 못해 예산 안 거래가 많은 순서로 보여 드려요.</p>') +
-    '</div>' +
-    '';
-  box.innerHTML = h;
-}
-$('f-out').addEventListener('click', e=>{
-  if(e.target.closest('[data-next-visit]')) return go('pv');
 });
 
 /* ---------- 동의 창 (녹음·대화 분석을 처음 쓸 때 한 번) ---------- */
@@ -4253,13 +4065,8 @@ function hasSaved(){
   return Object.values(ctx).some(v=>v != null) ||
     Object.values(answers).some(a=>a && (a.done || Object.keys(a.f || {}).length || (a.memo || '').trim()));
 }
-// 동네 카드 그림: 실제 집 사진 대신 지도 모양(길과 핀)을 그려요
-const MAP_ROADS = ['M0 40h200M0 88h200M60 0v120M140 0v120M0 120 120 0','M0 30h200M0 80h200M90 0v120M20 120 200 10','M0 60h200M40 0v120M120 0v120M0 0 200 120'];
-const PIN = '<svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="#2459D2" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>';
-const mapThumb = (i, label) => '<div class="thumb"><svg class="roads" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="' + MAP_ROADS[i % MAP_ROADS.length] + '" stroke="#fff" stroke-width="7" fill="none"/></svg>' + (label ? '<span class="rank">' + label + '</span>' : '') + PIN + '</div>';
 // "월세 500/45", "전세 1억 2,000" (만 원)
 const shortMan = n => { const e = Math.floor(n / 10000), m = n % 10000; return e ? e + '억' + (m ? ' ' + m.toLocaleString('ko-KR') : '') : m.toLocaleString('ko-KR'); };
-const bigPrice = (x, jeonse) => jeonse ? '전세 ' + shortMan(x.dep) : '월세 ' + shortMan(x.dep) + '<span>/</span>' + shortMan(x.rent);
 const ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
 
 // ---------- 홈 = 지금 보는 집 (2026-11-20 사용자와 정함) ----------
@@ -4272,11 +4079,7 @@ function houseSub(){
   if(BLDG[ctx.bldg]) p.push(BLDG[ctx.bldg]);
   return p.join(' · ');
 }
-const nearOpts = () => '<optgroup label="학교 근처">' + NEAR.map(n=>'<option value="' + n[0] + '">' + n[1] + '</option>').join('') + '</optgroup><optgroup label="구에서 고르기">' + SEOUL_GU.map(g=>'<option value="gu:' + g[0] + '">' + g[1] + '</option>').join('') + '</optgroup>';
-// ---------- 매물 앱 바로가기: 그 동네 + 예산을 넣은 화면으로 (2026-11-20 사용자가 보내 준 실제 주소로 맞춤) ----------
-// 다방: 주소에 거래 종류·보증금·월세 상한과 지도 좌표를 넣어요. 네이버 부동산: 좌표를 (값+200)×10,000,000을 62진법으로 쓴 ms와 b·d·g 조건.
-// 직방: 조건이 주소에 담기지 않아서 원룸 지도를 열고 무엇을 넣을지 알려 줘요. 세 곳 모두 제휴가 아니고 공식으로 약속된 주소가 아니라 바뀔 수 있어요.
-// 동네 좌표(data/dong-xy.json)는 OpenStreetMap(ODbL)으로 한 번 만들어 둔 것이에요.
+// 동네 좌표(data/dong-xy.json, OpenStreetMap ODbL): 후보 집 저장 창의 동 목록에 써요
 let dongXY = null;
 async function loadXY(){
   if(dongXY) return dongXY;
@@ -4284,107 +4087,13 @@ async function loadXY(){
   return dongXY;
 }
 loadXY();
-const B62 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const b62 = n => { let s = ''; n = Math.round(n); do { s = B62[n % 62] + s; n = Math.floor(n / 62); } while(n > 0); return s; };
-const naverXY = v => b62((v + 200) * 1e7);
-// x: {code, gu, dong}, deal: monthly|jeonse, dep·rent: 상한(만 원, 없으면 null)
-function appUrl(app, x, deal, dep, rent){
-  const xy = dongXY && dongXY[x.code + '|' + x.dong], jeonse = deal === 'jeonse';
-  if(app === '다방'){
-    const q = ['sellingTypeList=' + encodeURIComponent(JSON.stringify([jeonse ? 'LEASE' : 'MONTHLY_RENT']))];
-    if(dep) q.push('depositRangeMax=' + Math.round(dep));
-    if(rent && !jeonse) q.push('priceRangeMax=' + Math.round(rent));
-    if(xy) q.push('m_lat=' + xy[0], 'm_lng=' + xy[1], 'm_zoom=15');
-    q.push('from=zipkok'); // 휴대폰 주소로 넘어갈 때 다방이 끝에 '}'를 붙여요(2026-11-21 확인). 이 꼬리표가 대신 받아요
-    return 'https://www.dabangapp.com/map/onetwo?' + q.join('&');
-  }
-  // 네이버 부동산 새 주소 fin.land.naver.com (2026-11-21 사용자가 휴대폰에서 보내 준 주소로 맞춤): PC·휴대폰이 같은 주소로 열리고 가격 조건도 남아요.
-  // tradeTypes B2 월세·B1 전세, realEstateTypes C01(사용자가 고른 원룸·투룸), 가격은 원 단위, center는 경도-위도를 (값+200)×10,000,000의 62진법으로
-  if(app === '네이버'){
-    const q = ['tradeTypes=' + (jeonse ? 'B1' : 'B2'), 'realEstateTypes=C01'];
-    if(dep) q.push('warrantyPrice=0-' + Math.round(dep) * 10000);
-    if(rent && !jeonse) q.push('rentPrice=0-' + Math.round(rent) * 10000);
-    if(xy) q.push('center=' + naverXY(xy[1]) + '-' + naverXY(xy[0]), 'zoom=15');
-    return 'https://fin.land.naver.com/map?' + q.join('&');
-  }
-  // 직방: www 주소는 휴대폰에서 앱이나 설치 화면으로 보내요. 휴대폰은 m.zigbang.com 웹 지도로 열어요(2026-11-25 확인: 안드로이드·아이폰·카톡에서 앱 없이 열림).
-  // 위치·가격은 주소로 넘어가지 않아서, 누를 때 무엇을 넣을지 알림으로 알려 줘요
-  return (isPhone() ? 'https://m.zigbang.com' : 'https://www.zigbang.com') + '/home/oneroom/map';
-}
-// 아이패드 Safari는 PC 화면을 받아서 휴대폰으로 치지 않아요
-const isPhone = () => /Android|iPhone|iPod/i.test(navigator.userAgent);
-// 상한: 사용자가 적은 예산이 있으면 그것, 없으면 그 동네 가운데값보다 조금 넉넉하게
-const capOf = (v, mine) => mine ? +mine : v ? Math.ceil(v * 1.2 / 10) * 10 : null;
-function appLinks(x, deal, dep, rent){
-  const d = capOf(x.dep, dep), r = deal === 'jeonse' ? null : capOf(x.rent, rent);
-  const hint = (deal === 'jeonse' ? '전세' : '월세') + (d ? ' · 보증금 ' + shortMan(d) + '만 이하' : '') + (r ? ' · 월세 ' + r + '만 이하' : '');
-  return ['직방', '다방', '네이버'].map(a=>'<a class="hbtn" href="' + esc(appUrl(a, x, deal, d, r)) + '" target="_blank" rel="noopener"' + (a === '직방' ? ' data-zb-dong="' + esc(x.dong) + '" data-zb-hint="' + hint + '"' : '') + '>' + a + '</a>').join('');
-}
-document.addEventListener('click', e=>{
-  const z = e.target.closest('[data-zb-hint]'); if(!z) return;
-  // 휴대폰은 웹 지도로 열려서 확인 창 없이 알림만 보여 줘요 (2026-11-25 사용자와 정함)
-  toast('직방 검색창에서 「' + z.dataset.zbDong + '」 찾기 · ' + z.dataset.zbHint);
-});
-
-// ---------- ① 둘러보기: 학교 근처 동네를 매물 카드처럼 (실거래 가운데값) + 매물 앱 바로가기 ----------
-// 실제 매물은 집콕체크에 없어요. 직방·다방은 지도 첫 화면, 네이버 부동산은 그 동네 검색을 열어요(제휴 아님).
-const BTYPES = [['all','전체']].concat(RENT_TYPE.filter(t=>t[0] !== 'all' && t[0] !== 'apt'));
-let browseTurn = 0, browseDongs = [];
-// 고른 구들의 거래를 동네별로 모아 가운데값을 내요
-async function dongStats(near, deal, type){
-  const files = await Promise.all(nearGus(near).map(g=>loadGu(g).catch(()=>null)));
-  const jeonse = deal === 'jeonse', by = new Map();
-  files.forEach(d=>{
-    if(!d) return;
-    d.items.forEach(x=>{
-      if((x[6] === 0) !== jeonse) return;
-      if(x[0] === 'apt' || (type !== 'all' && x[0] !== type)) return; // 둘러보기는 원룸·빌라·오피스텔 중심이라 아파트는 빼요
-      const key = d.code + '|' + x[1];
-      if(!by.has(key)) by.set(key, {key, code:d.code, gu:d.gu, dong:x[1], m:[]});
-      by.get(key).m.push(x);
-    });
-  });
-  return {loaded:files.some(Boolean), list:[...by.values()].filter(r=>r.m.length >= 3).map(r=>({key:r.key, code:r.code, gu:r.gu, dong:r.dong, n:r.m.length,
-    dep:median(r.m.map(x=>x[5])), rent:jeonse ? 0 : median(r.m.map(x=>x[6])), area:Math.round(median(r.m.map(x=>x[2])) * 10) / 10})).sort((a,b)=>b.n - a.n)};
-}
-async function renderBrowse(){
-  const turn = ++browseTurn, jeonse = fp.deal === 'jeonse';
-  const bt = BTYPES.some(t=>t[0] === fp.type) ? fp.type : 'all';
-  const TILE = {"sh": "<path d=\"M6 21V3h12v18\"/><path d=\"M14.5 12h.01M3 21h18\"/>", "rh": "<path d=\"M3 21h18M5 21V9l7-5 7 5v12\"/><path d=\"M9 21v-5h6v5M9 11h.01M15 11h.01\"/>", "offi": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"1.5\"/><path d=\"M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1\"/>", "all": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"2\"/>"};
-  $('pb-head').innerHTML = '<div class="tab-head">알아보기</div>' + // L2 (2026-11-25), 2026-11-28 탭 이름 바꿈
-    '<button type="button" class="reco" data-go-find><span class="reco-ic">AI</span><span class="reco-t"><b>예산 맞춤 동네 추천</b><span>학교·예산만 넣으면 돼요</span></span>' + ARROW + '</button>' +
-    // 2026-11-28: 계약 준비 순서·사기 예방·어려운 말은 "미리 알아 둘 것"이라 홈에서 알아보기로 옮겼어요 (같은 입구는 한 곳)
+// 알아보기 탭 (2026-11-29 사용자와 정함): 「혼자 하는 월세 계약, 곁에서 위험을 예방」에 맞춰 동네 추천(AI)·동네 시세·매물 앱 바로가기는 뺐어요(집 찾기 기능이라서). 시세는 12번 질문에서만 봐요
+function renderBrowse(){
+  $('pb-head').innerHTML = '<div class="tab-head">알아보기</div>' + // L2 (2026-11-25)
     prepCard() + '<div class="cr-sec">미리 알아 두기</div><div class="cr-card">' +
       '<button type="button" class="cr-row" data-go-prep>' + crIc('shield') + '<span class="cr-t"><b>사기 예방 질문·수법</b><span>현장에서 더 물어볼 것과 조심할 수법</span></span>' + CHEV_R + '</button>' +
-      '<button type="button" class="cr-row" data-go-words>' + crIc('book') + '<span class="cr-t"><b>어려운 말 풀이</b><span>근저당·확정일자·대항력</span></span>' + CHEV_R + '</button></div>' +
-    '<div class="cr-sec">동네 시세</div>' +
-    '<div class="cats4">' + [['sh','다가구·단독'],['rh','빌라'],['offi','오피스텔'],['all','전체']].map(t=>'<button type="button" class="cat4' + (bt === t[0] ? ' on' : '') + '" data-btype="' + t[0] + '" aria-pressed="' + (bt === t[0]) + '"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TILE[t[0]] + '</svg></i>' + t[1] + '</button>').join('') + '</div>' +
-    '<div class="lhead"><h2>동네 둘러보기</h2><select class="near-sel" id="b-near" aria-label="찾는 곳">' + nearOpts() + '</select></div>' +
-    '<div class="seg2" role="group" aria-label="거래 종류">' + RENT_DEAL.map(d=>'<button type="button" data-bdeal="' + d[0] + '"' + (fp.deal === d[0] ? ' class="on" aria-pressed="true"' : ' aria-pressed="false"') + '>' + d[1] + '</button>').join('') + '</div>';
-  $('b-near').value = fp.near;
-  $('pb-list').innerHTML = '<div class="card busy" style="margin-top:16px">실제 거래를 모으고 있어요</div>';
-  let r = {loaded:false, list:[]};
-  try { await loadXY(); r = await dongStats(fp.near, fp.deal, bt); } catch(e) {}
-  if(turn !== browseTurn) return;
-  if(!r.loaded){ $('pb-list').innerHTML = '<div class="card r-empty" style="margin-top:16px">거래 자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</div>'; return; }
-  const list = r.list.slice(0, 12); browseDongs = list;
-  if(!list.length){ $('pb-list').innerHTML = '<div class="card r-empty" style="margin-top:16px">이 조건으로 최근 3달 거래가 많은 동네가 없어요. 건물 종류를 「전체」로 바꿔 보세요.</div>'; return; }
-  const vals = list.map(x=>jeonse ? x.dep : x.rent).sort((a,b)=>a - b), mid = vals[vals.length >> 1];
-  const ai = findOut && findOut.picks ? findOut.picks.map(p=>p.key) : [];
-  $('pb-list').innerHTML = '<p class="f-count" style="margin-top:16px">거래 많은 동네 <b>' + list.length + '곳</b> · 최근 3달 중간값(만 원)</p>' + list.map((x,i)=>{
-    const v = jeonse ? x.dep : x.rent, rank = ai.indexOf(x.key);
-    const tags = (rank >= 0 ? '<span class="ptag b">AI 추천 ' + (rank + 1) + '순위</span> ' : '') + (i < 3 ? '<span class="ptag ok">거래 많음</span> ' : '') +
-      (v >= mid * 1.1 ? '<span class="ptag warn">조금 비싼 편</span>' : v <= mid * 0.9 ? '<span class="ptag ok">싼 편</span>' : '');
-    return '<div class="lcard tap" data-rent data-gu="' + x.code + '" data-dong="' + esc(x.dong) + '" data-type="all" data-deal="' + fp.deal + '"><div class="lrow">' + mapThumb(i, '') + '<div class="info"><div class="price" style="margin-top:0">' + bigPrice(x, jeonse) + '</div>' +
-      '<div class="loc">' + esc(x.gu + ' ' + x.dong) + '</div><div class="lsub">최근 3달 ' + x.n + '건 · ' + Math.round(x.area / 3.3058) + '평쯤</div><div>' + tags + '</div><div class="l-more">시세·매물 보기' + ARROW + '</div></div></div></div>'; // 2026-11-25: 매물 앱 버튼은 시세 화면에 한 번만
-  }).join('');
+      '<button type="button" class="cr-row" data-go-words>' + crIc('book') + '<span class="cr-t"><b>어려운 말 풀이</b><span>근저당·확정일자·대항력</span></span>' + CHEV_R + '</button></div>';
 }
-$('pb').addEventListener('change', e=>{ if(e.target.id === 'b-near'){ fp.near = e.target.value; saveFind(); renderBrowse(); } });
-$('pb').addEventListener('click', e=>{
-  const dl = e.target.closest('[data-bdeal]'); if(dl){ fp.deal = dl.dataset.bdeal; saveFind(); return renderBrowse(); }
-  const bt = e.target.closest('[data-btype]'); if(bt){ fp.type = bt.dataset.btype; saveFind(); return renderBrowse(); }
-  if(e.target.closest('[data-go-find]')) return go('pf');
-});
 
 // ---------- 관심 매물 저장 (다른 앱에서 본 집의 링크·가격·이름) ----------
 // 링크는 사이트 이름만 알아보고 그 페이지 내용은 가져오지 않아요. 모두 이 기기 브라우저에만 저장해요.
@@ -4401,7 +4110,6 @@ function fillDongs(sel){
   const code = $('lf-gu').value, g = SEOUL_GU.find(x=>x[0] === code), el = $('lf-where');
   if(!g){ el.innerHTML = '<option value="">동 선택</option>'; el.disabled = true; return; }
   const ds = new Set(Object.keys(dongXY || {}).filter(k=>k.split('|')[0] === code).map(k=>k.split('|')[1]));
-  browseDongs.filter(x=>x.code === code).forEach(x=>ds.add(x.dong));
   if(sel && sel.split('|')[0] === code) ds.add(sel.split('|')[2]);
   el.disabled = false;
   el.innerHTML = '<option value="">동 선택</option>' + [...ds].sort((a,b)=>a.localeCompare(b, 'ko')).map(d=>lfOpt(code + '|' + g[1] + '|' + d, d)).join('');
@@ -4723,7 +4431,6 @@ function renderDeals(){
       '<li><span class="n">3</span><div><b>계약 후에도 챙기기</b><span>전입신고부터 나갈 때 보증금까지</span></div></li>' +
       '</ol>' +
       '<button type="button" class="btn" data-add-house>후보 집 추가하고 시작하기</button>' +
-      '<button type="button" class="intro-sub" data-tab-go="pb">아직 집이 없어요 · 동네 시세부터 보기</button>' +
       '</div>';
     return;
   }
@@ -4754,7 +4461,7 @@ function renderDealCard(){
   if(blankHouse(house)){
     card.innerHTML = '<p class="hc-n">후보 집이 있나요?</p><p class="hc-s">직방·다방·네이버에서 본 집을 저장하면 계약 전에 확인할 15개를 단계별로 챙겨 드려요.</p>' +
       '<button type="button" class="btn" data-add-house style="margin-top:18px">후보 집 추가하기</button>';
-    $('wipeAll').hidden = !(saved || Object.keys(visit.asked).length || lsGet(TKEY, []).length || findOut);
+    $('wipeAll').hidden = !(saved || Object.keys(visit.asked).length || lsGet(TKEY, []).length);
     return;
   }
   // 2026-11-28 구조 바꿈(A+B): 번호 단계 없이 집 한 화면. 계약 전 확인·계약 후를 주제별 목록으로, 아무 줄이나 먼저 눌러요
@@ -4794,7 +4501,7 @@ function renderDealCard(){
   h += '<p class="hc-foot"><button type="button" class="hc-link" data-rename>이름 바꾸기</button><span aria-hidden="true">·</span><button type="button" class="hc-link" data-del-house>이 집 지우기</button></p>';
   card.innerHTML = h;
   cmpHouse(house, 'cmp-pd');
-  $('wipeAll').hidden = !(saved || Object.keys(visit.asked).length || lsGet(TKEY, []).length || findOut);
+  $('wipeAll').hidden = !(saved || Object.keys(visit.asked).length || lsGet(TKEY, []).length);
 }
 
 /* ---------- 서류 분석 (2026-11-28 AI 계약 분석 1단계, docs/계획_AI계약분석_1단계.md) ----------
@@ -5299,12 +5006,12 @@ function askAddHouse(name, from){
 }
 // 시작 화면 맨 아래 「기록 모두 지우기」: 한 번 더 묻고 지운 뒤 처음 온 사람 화면을 보여 줘요
 $('wipeAll').addEventListener('click', ()=>{
-  if(!confirm('모든 집의 답, 메모, AI 참고 의견, 현장 질문 체크, 대화 기록, 집 찾기 조건을 모두 지울까요? 지우면 되돌릴 수 없어요.')) return;
+  if(!confirm('모든 집의 답, 메모, AI 참고 의견, 현장 질문 체크, 대화 기록을 모두 지울까요? 지우면 되돌릴 수 없어요.')) return;
   clearAll();
   const nt = NT(); if(nt.sub){ pushPost('off', nt.sub).catch(()=>{}); swReady(3000).then(r=>r.pushManager.getSubscription()).then(s=>s && s.unsubscribe()).catch(()=>{}); }
   [VKEY, TKEY, FKEY, STORE, NKEY].forEach(k=>{ try { localStorage.removeItem(k); } catch(e) {} });
   houses = {cur:1, list:[{id:1, name:'내 집', answers:{}, ctx:{}}]}; house = houses.list[0]; answers = house.answers; ctx = house.ctx; save(); renderList();
-  visit = {asked:{}}; fp = {near:'sinchon', deal:'monthly', dep:'', rent:'', type:'all', wants:[], note:''}; findOut = null;
+  visit = {asked:{}};
   Object.assign(T, {phase:'start', text:'', result:null});
   renderStart();
   $('p0').querySelector('.scroll').scrollTop = 0;
@@ -5343,7 +5050,6 @@ function homeClick(e){
   // 2026-11-25: 큰 버튼은 목록을 거치지 않고 그 단계의 다음 질문으로 바로 가요
   if(k === 'next-docs' || k === 'next-ask'){ listFilter = k.slice(5); state.sel = nextFor(); if(!state.sel) return go('p1'); renderAnswer(); return go('p2'); }
   if(['list', 'left', 'ask', 'docs'].includes(k)){ listFilter = k === 'list' ? null : k; state.sel = nextFor(); return go('p1'); }
-  if(k === 'find') return go('pf');
   if(k === 'prep') return go('pv');
   if(k === 'talk') return go('pa');
   if(k === 'help') return goTab('ps');
@@ -5796,75 +5502,6 @@ $('pmFile').addEventListener('change', async ()=>{
   renderFix();
 });
 
-// 월세·관리비 납부 기록 (2026-11-28 팀원 문서 다섯째 합침: 관리비 금액·날짜, 기록 복사)
-function renderPay(){
-  const h = myHouse(); if(!h) return;
-  const P = payCfg(h), rent = num((h.ctx || {}).rent), F = P.fee || {amount:'', day:P.day}, today = todayStr();
-  const rows = payEvents(h).filter(e=>e.due.slice(0, 7) <= today.slice(0, 7)).sort((a,b)=>b.due.localeCompare(a.due) || (a.pay === 'rent' ? -1 : 1));
-  let s = '<p class="d-lead">낸 달을 체크해 두면 "안 냈다"는 다툼에 대비할 수 있어요. 이체 내역 화면도 함께 캡처해 두면 좋아요.</p>' +
-    '<div class="cr-box"><label class="lk-l" for="payRent" style="margin-top:0">월세</label><div class="money"><input id="payRent" type="text" inputmode="numeric" value="' + (rent == null ? '' : rent) + '" placeholder="전세면 0"><span>만 원</span></div>' +
-    '<label class="lk-l" for="payDay">월세 내는 날</label><div class="money"><input id="payDay" type="text" inputmode="numeric" value="' + P.day + '"><span>일</span></div>' +
-    '<label class="lk-l" for="feeAmt2">관리비 <span class="opt-tag">선택</span></label><div class="money"><input id="feeAmt2" type="text" inputmode="numeric" value="' + (F.amount || '') + '"><span>만 원</span></div>' +
-    '<label class="lk-l" for="feeDay">관리비 내는 날</label><div class="money"><input id="feeDay" type="text" inputmode="numeric" value="' + (F.day || P.day) + '"><span>일</span></div>' +
-    '<p class="cr-law">입주한 달부터 만기 달까지 매달 우리집 탭 할 일과 달력에 넣어요. 이 휴대폰에만 저장돼요.</p></div>';
-  s += rows.length ? '<div class="cr-sec">납부 기록<small>' + rows.length + '건</small></div><div class="cr-card">' + rows.map(e=>{
-    const y = e.ym.split('-'), nm = e.pay === 'rent' ? '월세' : '관리비', amt = e.pay === 'rent' ? rent : F.amount;
-    return '<button type="button" class="cr-row' + (e.done ? ' done' : '') + '" data-pay2="' + e.id + '">' + crIc('cal', e.done) + '<span class="cr-t"><b>' + y[0] + '년 ' + (+y[1]) + '월 ' + nm + (amt ? ' · ' + won(amt) : '') + '</b><span>' + (e.done ? kdate(e.paidOn) + '에 냈어요' : '낼 날 ' + kdate(e.due)) + '</span></span>' + (e.done ? '<span class="cr-ok">냈어요</span>' : '<span class="cr-d' + (e.due < today ? ' late' : '') + '">' + (e.due < today ? '안 냄' : '체크') + '</span>') + '</button>';
-  }).join('') + '</div><button type="button" class="cr-b2" data-pay-copy>기록 복사하기</button>' : '<p class="note">' + (rent > 0 || F.amount ? '첫 납부일이 오면 여기에 기록이 생겨요.' : '월세나 관리비를 넣으면 매달 기록이 생겨요.') + '</p>';
-  s += '<button type="button" class="cr-b2" data-pay-ics>' + SVG(CR_I.cal) + '매달 내는 날 휴대폰 달력에 넣기</button>';
-  $('pn-body').innerHTML = s;
-  const n = (id, lo, hi) => { const v = $(id).value.replace(/[^0-9.]/g, ''); return v === '' ? null : Math.min(hi, Math.max(lo, +v)); };
-  $('payRent').addEventListener('change', ()=>{ const v = n('payRent', 0, 99999); h.ctx = h.ctx || {}; h.ctx.rent = v == null ? '' : String(v); if(house.id === h.id) ctx = h.ctx; save(); renderPay(); });
-  $('payDay').addEventListener('change', ()=>{ P.day = Math.round(n('payDay', 1, 31) || 1); save(); renderPay(); });
-  $('feeAmt2').addEventListener('change', ()=>{ const v = n('feeAmt2', 0, 9999); P.fee = v ? {amount:v, day:(P.fee && P.fee.day) || P.day} : null; save(); renderPay(); });
-  $('feeDay').addEventListener('change', ()=>{ if(P.fee){ P.fee.day = Math.round(n('feeDay', 1, 31) || 1); save(); renderPay(); } });
-}
-$('pn').addEventListener('click', async e=>{
-  const h = myHouse(); if(!h) return;
-  const b = e.target.closest('[data-pay2]');
-  if(b){ const m = /^(rent|fee)-(.+)$/.exec(b.dataset.pay2), P = payCfg(h), map = m[1] === 'rent' ? P.paid : P.feePaid; if(map[m[2]]) delete map[m[2]]; else map[m[2]] = todayStr(); save(); renderStart(); return renderPay(); }
-  if(e.target.closest('[data-pay-copy]')){
-    const today = todayStr(), rent = num((h.ctx || {}).rent), P = payCfg(h);
-    const rows = payEvents(h).filter(x=>x.due.slice(0, 7) <= today.slice(0, 7));
-    const txt = '[집콕체크 납부 기록] ' + h.name + '\n' + rows.map(x=>x.ym + ' ' + (x.pay === 'rent' ? '월세 ' + won(rent) : '관리비 ' + won(P.fee.amount)) + ' — ' + (x.done ? x.paidOn + ' 냄' : x.due < today ? '안 냄' : '낼 날 ' + x.due)).join('\n') + '\n(날짜는 앱에서 「냈어요」를 누른 날이에요)';
-    return toast(await copyText(txt) ? '납부 기록을 복사했어요.' : '복사하지 못했어요.');
-  }
-  if(e.target.closest('[data-pay-ics]')){
-    const P = payCfg(h), rent = num((h.ctx || {}).rent), st = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//zipkok-check//care//KO'];
-    [['rent', '월세 내는 날', rent > 0, P.day], ['fee', '관리비 내는 날', P.fee && P.fee.amount > 0, P.fee && P.fee.day]].filter(x=>x[2]).forEach(([k, nm, , d])=>{
-      const first = payEvents(h).find(x=>x.pay === k); if(!first) return;
-      L.push('BEGIN:VEVENT', 'UID:zipkok-' + k + '@zipkok-check.vercel.app', 'DTSTAMP:' + st, 'DTSTART;VALUE=DATE:' + first.due.replace(/-/g, ''), 'DTEND;VALUE=DATE:' + addDays(first.due, 1).replace(/-/g, ''),
-        'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + Math.min(d, 28) + ';UNTIL=' + h.lease.end.replace(/-/g, ''), 'SUMMARY:[집콕체크] ' + nm, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + nm, 'TRIGGER:-PT15H', 'END:VALARM', 'END:VEVENT');
-    });
-    if(L.length === 3) return toast('먼저 월세나 관리비를 넣어 주세요.');
-    L.push('END:VCALENDAR');
-    dlFile(new Blob([L.join('\r\n')], {type:'text/calendar'}), '집콕체크-월세관리비.ics');
-  }
-});
-
-// 집 보여 주기 일정 (기록만, 상대방 앱은 쓰지 않아요)
-function renderVisits(){
-  const h = myHouse(); if(!h) return;
-  const V = (h.lease.visits || []).slice().sort((a,b)=>(a.date + a.time).localeCompare(b.date + b.time));
-  let s = '<p class="d-lead">나가기 전 새 세입자에게 집을 보여 줄 날짜를 적어 두세요. 캘린더에 넣으면 알림이 와요.</p>' +
-    '<div class="cr-box"><h3>새 일정</h3><label class="lk-l" for="vDate">날짜</label><input class="lk-in" type="date" id="vDate" value="' + todayStr() + '">' +
-    '<label class="lk-l" for="vTime">시간</label><input class="lk-in" type="time" id="vTime" value="18:00">' +
-    '<label class="lk-l" for="vMemo">메모 <span class="opt-tag">선택</span></label><input class="lk-in" type="text" id="vMemo" maxlength="40" placeholder="예: 부동산과 함께 방문">' +
-    '<button type="button" class="cr-b1" data-visit-add>일정 저장</button></div>';
-  if(V.length) s += '<div class="cr-sec">잡힌 일정<small>' + V.length + '건</small></div><div class="cr-card">' + V.map(v=>'<div class="cr-row" style="cursor:default">' + crIc('cal', dday(v.date) < 0) + '<span class="cr-t"><b>' + kdate(v.date) + ' ' + v.time + '</b><span>' + esc(v.memo || '집 보여 주기') + '</span></span>' +
-    '<a class="hbtn" href="' + gcal({title:'집 보여 주기 ' + v.time, due:v.date, sub:v.memo || '집 보여 주기'}) + '" target="_blank" rel="noopener">캘린더</a><button type="button" class="hbtn" data-visit-del="' + v.id + '" style="border:0;font:inherit;font-size:14px;font-weight:600">지우기</button></div>').join('') + '</div>';
-  $('pw-body').innerHTML = s;
-}
-$('pw').addEventListener('click', e=>{
-  const h = myHouse(); if(!h) return;
-  h.lease.visits = h.lease.visits || [];
-  if(e.target.closest('[data-visit-add]')){
-    const d = $('vDate').value, tm = $('vTime').value; if(!d || !tm) return toast('날짜와 시간을 넣어 주세요.');
-    h.lease.visits.push({id:Date.now(), date:d, time:tm, memo:$('vMemo').value.trim().slice(0, 40)}); save(); renderStart(); toast('일정을 저장했어요.'); return renderVisits();
-  }
-  const dl = e.target.closest('[data-visit-del]'); if(dl){ h.lease.visits = h.lease.visits.filter(v=>v.id !== +dl.dataset.visitDel); save(); renderStart(); return renderVisits(); }
-});
 const DOC_SPOTS = [['contract','계약서'], ['reg','등기부등본'], ['bldg','건축물대장'], ['explain','중개대상물 확인·설명서'], ['fixdate','확정일자·신고 필증'], ['receipt','계약금·잔금 영수증'], ['etc','그 밖의 서류']];
 
 // 누름 처리 (내 계약 탭 · 할 일 화면 · 최종 정리)
@@ -5886,7 +5523,6 @@ document.addEventListener('click', async e=>{
     state.sel = nw.dataset.nowId; renderAnswer(); return go('p2'); }
   if(e.target.closest('[data-go-clause]')){ if(curView === 'pc'){ const h = myHouse(); if(h) useHouse(h.id); } return go('pt'); }
   const cv = e.target.closest('[data-care-view]'); if(cv){ const h = myHouse(); if(h) useHouse(h.id); return go(cv.dataset.careView); }
-  if(e.target.closest('[data-interest]')){ try { localStorage.setItem('jipkok-interest-exit', todayStr()); } catch(er) {} }
   const pzt = e.target.closest('#pz [data-tab-go]'); if(pzt) return goTab(pzt.dataset.tabGo);
   if(e.target.closest('[data-print]')) return window.print();
   if(e.target.closest('[data-lease-edit]')){ const h = myHouse(); if(h) useHouse(h.id); return go('pl'); }
@@ -5994,7 +5630,7 @@ function renderCare(){
   if(!h){
     const named = houses.list.filter(x=>!blankHouse(x));
     s += '<div class="ch-empty">' + crIc('home') + '<h3>계약하면 여기서 챙겨요</h3><p>집 화면 맨 아래 「이 집으로 계약했어요」를 누르고 날짜를 넣으면 이 탭이 열려요</p>' +
-      '<ul class="ch-list"><li>' + crIc('cal') + '날짜에 맞춰 할 일이 저절로 생겨요</li><li>' + crIc('bell') + '아침 9시쯤 오늘·내일 할 일을 알려 줘요</li><li>' + crIc('save') + '월세·관리비 낸 기록을 남겨요</li><li>' + crIc('cam') + '방 사진·서류를 이 휴대폰에 모아요</li></ul></div>';
+      '<ul class="ch-list"><li>' + crIc('cal') + '날짜에 맞춰 할 일이 저절로 생겨요</li><li>' + crIc('bell') + '아침 9시쯤 오늘·내일 할 일을 알려 줘요</li><li>' + crIc('save') + '월세 내는 날을 알려 줘요</li><li>' + crIc('cam') + '방 사진·서류를 이 휴대폰에 모아요</li></ul></div>';
     s += named.length ? '<div class="cr-sec">어느 집으로 계약했나요?</div><div class="cr-card">' + named.map(x=>'<button type="button" class="cr-row" data-sign-h="' + x.id + '">' + crIc('home') + '<span class="cr-t"><b>' + esc(x.name) + '</b><span>이 집으로 계약했어요</span></span>' + CHEV_R + '</button>').join('') + '</div>'
       : '<button type="button" class="cr-b1" data-tab-go="p0">후보 집 추가하러 가기</button>';
     box.innerHTML = s; return;
@@ -6016,18 +5652,16 @@ function renderCare(){
       (soon.length ? soon.map(crItem).join('') : '<p class="cr-none">한 달 안에 할 일이 없어요.</p>') +
       (later.length ? '<details class="cr-later"><summary><span>한 달 뒤 할 일 ' + later.length + '개 펼치기</span>' + DOWN_I + '</summary>' + later.map(crItem).join('') + '</details>' : '') +
       '<button type="button" class="cr-add" data-cradd>+ 내 일정 추가</button></div>';
-    s += '<div class="cr-sec">다가오는 월세·관리비</div><div class="cr-card">' + (upPay.length ? upPay.map(crItem).join('') + '<button type="button" class="cr-add" data-care-view="pn">납부 기록 보기</button>'
-      : '<button type="button" class="cr-row" data-care-view="pn">' + crIc('save') + '<span class="cr-t"><b>월세·관리비 넣기</b><span>내는 날을 넣으면 매달 할 일로 넣어 드려요</span></span>' + CHEV_R + '</button>') + '</div>';
+    // 2026-11-29 납부 기록 화면은 뺐어요. 월세 내는 날 알림만 남겨요(월세 금액은 후보 집 저장 때 넣은 값, 날짜는 입주한 날)
+    if(upPay.length) s += '<div class="cr-sec">다가오는 월세</div><div class="cr-card">' + upPay.map(crItem).join('') + '</div>';
   }
-  const P = payCfg(h), fx = h.lease.fixes || [], open = fx.filter(r=>r.st !== 'done').length, V = (h.lease.visits || []).filter(v=>dday(v.date) >= 0);
+  const P = payCfg(h), fx = h.lease.fixes || [], open = fx.filter(r=>r.st !== 'done').length;
   const o = h.lease.out || {}, on = OUT_IDS.filter(id=>o[id]).length;
   const vrow = (attr, ic, ti, sub) => '<button type="button" class="cr-row" ' + attr + '>' + crIc(ic) + '<span class="cr-t"><b>' + ti + '</b><span>' + sub + '</span></span>' + CHEV_R + '</button>';
   s += '<div class="cr-sec">우리집 관리</div><div class="cr-card">' +
-    vrow('data-care-view="pn"', 'save', '월세·관리비', num((h.ctx || {}).rent) > 0 || P.fee ? '매달 ' + P.day + '일 · ' + (P.paid[today.slice(0, 7)] ? '이번 달 냈어요' : '이번 달 아직') : '금액과 내는 날 넣기') +
     vrow('data-photos="in"', 'cam', '방 사진', '입주 · 사는 동안 · 퇴실, 칸마다 여러 장') +
     vrow('data-photos="doc"', 'doc', '서류 보관함', '계약서·영수증 사진이나 PDF') +
     vrow('data-care-view="pm"', 'pen', '고장·수리 기록', fx.length ? fx.length + '건' + (open ? ' · 처리 중 ' + open + '건' : '') : '고장 나면 바로 기록') +
-    vrow('data-care-view="pw"', 'cal', '집 보여 주기 일정', V.length ? '다음 ' + kdate(V[0].date) + ' ' + V[0].time : '나가기 전 날짜 적어 두기') +
     vrow('data-care-view="pout"', 'key', '나갈 때 체크리스트', o['o-paid'] ? '보증금 받음' : on ? OUT_IDS.length + '개 중 ' + on + '개 했어요' : '나가기 전에 챙길 ' + OUT_IDS.length + '가지') + '</div>';
   const info = careTasks(h).filter(x=>x.info);
   if(info.length) s += '<div class="cr-sec">알아 두기</div><div class="cr-card">' + info.map(crRow).join('') + '</div>';
@@ -6054,7 +5688,6 @@ function reopenSheet(){
   $('ck-body').innerHTML = '<p class="cr-due" style="margin-top:8px">' + kdate(e.due) + '<small>' + (e.done ? (e.paidOn ? kdate(e.paidOn) + '에 냈어요' : w) : ddTxt(e.due)) + '</small></p>' +
     (e.pay ? '<p class="sh-desc">「냈어요」를 누르면 그날 날짜가 남아서 밀린 적 없다는 증거가 돼요. 이체 확인증도 함께 남겨 두면 더 확실해요.' + (e.pay === 'rent' ? ' 월세를 두 달 치만큼 밀린 적이 있으면 집주인이 갱신 요구를 거절할 수 있어요(주택임대차보호법 제6조의3).' : '') + '</p>' : e.memo ? '<p class="sh-desc">' + esc(e.memo) + '</p>' : '') +
     '<button type="button" class="cr-b1" data-crdone="' + esc(e.id) + '">' + (e.done ? w + ' 취소' : w) + '</button>' +
-    (e.pay ? '<button type="button" class="cr-b2" data-care-view="pn" style="background:var(--brand-50)">납부 기록 · 금액 바꾸기</button>' : '') +
     '<a class="cr-b2" style="background:var(--brand-50)" href="' + gcal({title:e.own ? e.title : e.title.replace(/ · .*$/, ''), due:e.due, sub:e.own ? (e.memo || '내 일정') : '매달 내는 날'}) + '" target="_blank" rel="noopener">' + SVG(CR_I.cal) + '구글 캘린더에 넣기</a>' +
     (e.own ? '<button type="button" class="sh-del" data-crowndel="' + esc(e.id) + '">이 일정 지우기</button>' : '');
 }
