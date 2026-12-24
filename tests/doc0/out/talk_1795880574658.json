@@ -1,0 +1,78 @@
+{
+ "pass": 1,
+ "fail": 11,
+ "log": [
+  {
+   "round": 1,
+   "name": "t1_말소약속",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 1,
+   "name": "t2_반환_해지",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 1,
+   "name": "t3_대출금지_수리",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 1,
+   "name": "t4_약속없음",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 2,
+   "name": "t1_말소약속",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 2,
+   "name": "t2_반환_해지",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 2,
+   "name": "t3_대출금지_수리",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 2,
+   "name": "t4_약속없음",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 3,
+   "name": "t1_말소약속",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 3,
+   "name": "t2_반환_해지",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 3,
+   "name": "t3_대출금지_수리",
+   "status": 502,
+   "promises": null
+  },
+  {
+   "round": 3,
+   "name": "t4_약속없음",
+   "status": 200,
+   "promises": []
+  }
+ ]
+}

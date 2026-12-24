@@ -1,0 +1,162 @@
+{
+ "pass": 12,
+ "fail": 0,
+ "log": [
+  {
+   "round": 1,
+   "name": "t1_말소약속",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "mort_clear",
+     "said": "잔금 날 대출을 갚고 근저당을 말소해 준다",
+     "quote": "잔금 날 집주인이 다 갚고 근저당 말소해 드릴 거예요."
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "name": "t2_반환_해지",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "deposit_return",
+     "said": "보증금은 계약 끝나는 날 바로 돌려드려요.",
+     "quote": "보증금은 계약 끝나는 날 바로 돌려드려요."
+    },
+    {
+     "topic": "early_exit",
+     "said": "중간에 나가셔도 두 달 전에만 말씀해 주시면 돼요.",
+     "quote": "그리고 중간에 나가셔도 두 달 전에만 말씀해 주시면 돼요."
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "name": "t3_대출금지_수리",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "no_new_loan",
+     "said": "잔금 뒤에 집주인이 대출을 더 받지 않도록 하겠다",
+     "quote": "잔금 치르고 나서 집주인이 대출 더 받거나 하는 일은 없게 할게요."
+    },
+    {
+     "topic": "repair",
+     "said": "에어컨이 고장 나면 새 것으로 바꿔 준다",
+     "quote": "에어컨도 고장 나면 바로 새 걸로 바꿔 드려요."
+    }
+   ]
+  },
+  {
+   "round": 1,
+   "name": "t4_약속없음",
+   "status": 200,
+   "promises": []
+  },
+  {
+   "round": 2,
+   "name": "t1_말소약속",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "mort_clear",
+     "said": "잔금 날 대출을 갚고 근저당을 말소해 준다",
+     "quote": "이 집 대출 있는 건 잔금 날 집주인이 다 갚고 근저당 말소해 드릴 거예요."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "name": "t2_반환_해지",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "deposit_return",
+     "said": "계약 끝나는 날 바로 돌려준다",
+     "quote": "보증금은 계약 끝나는 날 바로 돌려드려요."
+    },
+    {
+     "topic": "early_exit",
+     "said": "두 달 전에 말하면 중간에 나갈 수 있다",
+     "quote": "그리고 중간에 나가셔도 두 달 전에만 말씀해 주시면 돼요."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "name": "t3_대출금지_수리",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "no_new_loan",
+     "said": "잔금 후 집주인의 추가 대출을 방지함",
+     "quote": "잔금 치르고 나서 집주인이 대출 더 받거나 하는 일은 없게 할게요."
+    },
+    {
+     "topic": "repair",
+     "said": "에어컨 고장 시 새 것으로 교체",
+     "quote": "에어컨도 고장 나면 바로 새 걸로 바꿔 드려요."
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "name": "t4_약속없음",
+   "status": 200,
+   "promises": []
+  },
+  {
+   "round": 3,
+   "name": "t1_말소약속",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "mort_clear",
+     "said": "잔금 날 대출을 갚고 근저당을 말소해 준다.",
+     "quote": "잔금 날 집주인이 다 갚고 근저당 말소해 드릴 거예요."
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "name": "t2_반환_해지",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "deposit_return",
+     "said": "계약 끝나는 날 바로 보증금을 돌려줌",
+     "quote": "보증금은 계약 끝나는 날 바로 돌려드려요."
+    },
+    {
+     "topic": "early_exit",
+     "said": "두 달 전에 말하면 중간에 나갈 수 있음",
+     "quote": "그리고 중간에 나가셔도 두 달 전에만 말씀해 주시면 돼요."
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "name": "t3_대출금지_수리",
+   "status": 200,
+   "promises": [
+    {
+     "topic": "no_new_loan",
+     "said": "잔금 치르고 나서 집주인이 대출 더 받거나 하는 일은 없게 한다.",
+     "quote": "잔금 치르고 나서 집주인이 대출 더 받거나 하는 일은 없게 할게요."
+    },
+    {
+     "topic": "repair",
+     "said": "에어컨이 고장 나면 새 것으로 바꿔 준다.",
+     "quote": "에어컨도 고장 나면 바로 새 걸로 바꿔 드려요."
+    }
+   ]
+  },
+  {
+   "round": 3,
+   "name": "t4_약속없음",
+   "status": 200,
+   "promises": []
+  }
+ ]
+}

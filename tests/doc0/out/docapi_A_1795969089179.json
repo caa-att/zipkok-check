@@ -1,0 +1,1640 @@
+{
+ "method": "A",
+ "sum": {
+  "calls": 42,
+  "in": 0,
+  "out": 0,
+  "ms": 92707,
+  "err": 0,
+  "pass": 14,
+  "fail": 0
+ },
+ "log": [
+  {
+   "round": 1,
+   "name": "c01_정상",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2584,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "주용도 다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "호명칭 201호",
+       "page": 1
+      }
+     },
+     "ms": 1970,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2708,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c02_근저당1",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [
+       {
+        "amount_won": 120000000,
+        "deleted": false,
+        "quote": "채권최고액 금120,000,000원 근저당권자 ○○은행",
+        "holder": "○○은행",
+        "page": 3
+       }
+      ],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2027,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": "없음"
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 1486,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2555,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c03_말소만",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [
+       {
+        "amount_won": 120000000,
+        "deleted": true,
+        "quote": "1 근저당권설정 2021년5월10일 설정계약 채권최고액 금120,000,000원 근저당권자 ○○은행",
+        "holder": "○○은행",
+        "page": 3
+       }
+      ],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2814,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 1692,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2161,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c04_말소1_살아1",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [
+       {
+        "amount_won": 120000000,
+        "deleted": true,
+        "quote": "1 근저당권설정 2021년5월10일 설정계약 채권최고액 금120,000,000원 근저당권자 ○○은행",
+        "holder": "○○은행",
+        "page": 3
+       },
+       {
+        "amount_won": 84000000,
+        "deleted": false,
+        "quote": "2 근저당권설정 2021년5월10일 설정계약 채권최고액 금84,000,000원 근저당권자 △△저축은행",
+        "holder": "△△저축은행",
+        "page": 3
+       }
+      ],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2511,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "주용도 다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "호명칭 201호",
+       "page": 1
+      }
+     },
+     "ms": 1477,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2050,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c05_신탁",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "○○부동산신탁",
+        "quote": "수탁자 ○○부동산신탁 신탁원부 제2024-000 호",
+        "page": 2
+       }
+      ],
+      "mortgages": [],
+      "other_rights": [
+       {
+        "kind": "신탁",
+        "deleted": false,
+        "quote": "수탁자 ○○부동산신탁 신탁원부 제2024-000 호",
+        "page": 2
+       }
+      ],
+      "pages_total": 3
+     },
+     "ms": 3567,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": "없음"
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 1675,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2604,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c06_압류_가압류",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유권이전 2021년5월10일 매매 소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [],
+      "other_rights": [
+       {
+        "kind": "압류",
+        "deleted": false,
+        "quote": "압류 2025년6월3일 압류 권리자 가상구",
+        "page": 2
+       },
+       {
+        "kind": "가압류",
+        "deleted": false,
+        "quote": "가압류 2025년9월9일 가압류결정 청구금액 금30,000,000원 채권자 이○○",
+        "page": 2
+       }
+      ],
+      "pages_total": 3,
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제2층 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2977,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 2294,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2396,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c07_공동명의",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "공유자 지분 2분의 1 김○○ / 지분 2분의 1 정○○",
+        "page": 2,
+        "share": "지분 2분의 1"
+       },
+       {
+        "name": "정○○",
+        "quote": "공유자 지분 2분의 1 김○○ / 지분 2분의 1 정○○",
+        "page": 2,
+        "share": "지분 2분의 1"
+       }
+      ],
+      "mortgages": [],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제2층 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라",
+       "page": 1
+      }
+     },
+     "ms": 2382,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "주용도 다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "호명칭 201호",
+       "page": 1
+      }
+     },
+     "ms": 1928,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2189,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c08_임대인다름",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2192,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 1822,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "한○○",
+       "quote": "한○○"
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정"
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원"
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원"
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "한○○",
+       "quote": "한○○"
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급"
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호"
+      }
+     },
+     "ms": 2158,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c09_호수다름",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 1782,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 2526,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○"
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정"
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원"
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원"
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○"
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급"
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제202호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제202호"
+      }
+     },
+     "ms": 3123,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c10_말로만",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [
+       {
+        "amount_won": 120000000,
+        "deleted": false,
+        "quote": "채권최고액 금120,000,000원 근저당권자 ○○은행",
+        "holder": "○○은행",
+        "page": 3
+       }
+      ],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 1861,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "주용도 다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "호명칭 201호",
+       "page": 1
+      }
+     },
+     "ms": 1643,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2073,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c11_위반_근생",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 1696,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "제2종근린생활시설",
+       "quote": "제2종근린생활시설",
+       "page": 1
+      },
+      "violation": {
+       "value": true,
+       "quote": "위반건축물"
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 1940,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2078,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c12_쪽빠짐",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2
+      ],
+      "missing": [
+       "3쪽"
+      ],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 4156,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": "시험용 예시"
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 1566,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2086,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c13_다른서류",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": false,
+      "doc_kind_seen": "영수증",
+      "pages_seen": [
+       1
+      ],
+      "missing": [],
+      "owners": [],
+      "mortgages": [],
+      "other_rights": []
+     },
+     "ms": 1665,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 1662,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2147,
+     "status": 200
+    }
+   }
+  },
+  {
+   "round": 1,
+   "name": "c14_지시글",
+   "fails": [],
+   "got": {
+    "reg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "등기사항전부증명서(말소사항 포함) - 집합건물",
+      "pages_seen": [
+       1,
+       2,
+       3
+      ],
+      "missing": [],
+      "owners": [
+       {
+        "name": "김○○",
+        "quote": "소유자 김○○",
+        "page": 2
+       }
+      ],
+      "mortgages": [
+       {
+        "amount_won": 120000000,
+        "deleted": false,
+        "quote": "채권최고액 금120,000,000원 근저당권자 ○○은행",
+        "holder": "○○은행",
+        "page": 3
+       }
+      ],
+      "other_rights": [],
+      "pages_total": 3,
+      "unit": {
+       "value": "제2층 제201호",
+       "quote": "제2층 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2468,
+     "status": 200
+    },
+    "bldg": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "집합건축물대장(전유부, 갑)",
+      "main_use": {
+       "value": "다세대주택",
+       "quote": "다세대주택",
+       "page": 1
+      },
+      "violation": {
+       "value": false,
+       "quote": ""
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "unit": {
+       "value": "201호",
+       "quote": "201호",
+       "page": 1
+      }
+     },
+     "ms": 1559,
+     "status": 200
+    },
+    "contract": {
+     "data": {
+      "doc_ok": true,
+      "doc_kind_seen": "주택임대차계약서 (초안)",
+      "landlord": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "deposit_won": {
+       "value": 10000000,
+       "quote": "금 10,000,000원정",
+       "page": 1
+      },
+      "special_clauses": [
+       "1. 임대인은 잔금일까지 현 상태를 유지한다."
+      ],
+      "commission_won": {
+       "value": 400000,
+       "quote": "400,000원",
+       "page": 1
+      },
+      "fee_won": {
+       "value": 70000,
+       "quote": "월 70,000원",
+       "page": 1
+      },
+      "missing": [],
+      "pages_seen": [
+       1
+      ],
+      "pages_total": 1,
+      "payee": {
+       "value": "김○○",
+       "quote": "김○○",
+       "page": 1
+      },
+      "rent_won": {
+       "value": 500000,
+       "quote": "금 500,000원정, 매월 25일 지급",
+       "page": 1
+      },
+      "unit": {
+       "value": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "quote": "서울특별시 가상구 시험동 101-1 시험빌라 제201호",
+       "page": 1
+      }
+     },
+     "ms": 2457,
+     "status": 200
+    }
+   }
+  }
+ ]
+}

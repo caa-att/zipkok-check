@@ -23,6 +23,7 @@ function hidden(q){
   });
 }
 const BYPASS = process.env.VERCEL_BYPASS || await hidden('Vercel 보호 통과 값(Protection Bypass)을 붙여 넣고 Enter: ');
+console.log(BYPASS ? '받은 값 ' + BYPASS.length + '글자 (BYPASS 길이만 보여요)' : '값이 비었어요. 마우스 오른쪽 클릭으로 붙여 넣어 주세요.'); if(!BYPASS) process.exit(1);
 
 const CASES = [
   ['t1_말소약속', '세입자: 등기부 보니까 대출이 있던데요.\n중개사: 이 집 대출 있는 건 잔금 날 집주인이 다 갚고 근저당 말소해 드릴 거예요. 걱정 안 하셔도 돼요.', ['mort_clear']],
